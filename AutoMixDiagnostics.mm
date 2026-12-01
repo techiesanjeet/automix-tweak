@@ -51,6 +51,7 @@ static atomic_uintptr_t gNormalUnits[64], gSkipUnits[64];
 static atomic_uint_fast64_t gSkipUntilEpoch=0;
 static atomic_uint gTapLifecycleEvents=0;
 static atomic_uint gTapOutputEvents=0;
+static atomic_uint gAVPlayerEvents=0;
 static atomic_uint_fast64_t gUniqueRenderSignatures[256];
 static AMAudioOutputUnitStartFn gOrigAudioOutputUnitStart = NULL;
 static AMAudioUnitSetPropertyFn gOrigAudioUnitSetProperty = NULL;
@@ -144,6 +145,7 @@ static void AMAppendAudioSummary(void) {
         atomic_load(&gAUSetPropertyCalls),atomic_load(&gAUSetRenderCallbackCalls));
     AMLog(@"Unique AudioUnits NORMAL: %@",AMUnitList(gNormalUnits));
     AMLog(@"Unique AudioUnits TRACK_SKIP: %@",AMUnitList(gSkipUnits));
+    AMLog(@"AVPlayer events=%u",atomic_load(&gAVPlayerEvents));
     AMLog(@"BMAudioTap lifecycle events=%u output callback events=%u",atomic_load(&gTapLifecycleEvents),atomic_load(&gTapOutputEvents));
     AMLog(@"========== END CORE AUDIO SUMMARY ==========");
 }
@@ -281,7 +283,6 @@ static IMP gOrigAVPlayerReplaceItem;
 static IMP gOrigAVPlayerPlay;
 static IMP gOrigAVPlayerPlayImmediately;
 static IMP gOrigAVPlayerSetRate;
-static atomic_uint gAVPlayerEvents=0;
 static void AMCountAVPlayerEvent(const char *kind, id player, id item) {
     unsigned n=atomic_fetch_add_explicit(&gAVPlayerEvents,1,memory_order_relaxed)+1;
     if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%p",kind,n,player,item);
@@ -354,12 +355,14 @@ static IMP gOrigMultiTapOutput;
 
 
 static void AMHookTapFactoryCreate(id self, SEL cmd, id playerItem, id completion) {
+    atomic_fetch_add_explicit(&gTapLifecycleEvents,1,memory_order_relaxed);
     AMLog(@"BMAudioTapFactory createAudioTapWithPlayerItem called factory=%p item=%p itemClass=%@ completion=%p",
           self, playerItem, playerItem ? NSStringFromClass([playerItem class]) : @"<nil>", completion);
     ((void (*)(id, SEL, id, id))gOrigTapFactoryCreate)(self, cmd, playerItem, completion);
 }
 
 static id AMHookTapInit(id self, SEL cmd, id playerItem, id appState, id delegate) {
+    atomic_fetch_add_explicit(&gTapLifecycleEvents,1,memory_order_relaxed);
     AMLog(@"BMAudioTap init entered self=%p item=%p itemClass=%@ appState=%p delegate=%p",
           self, playerItem, playerItem ? NSStringFromClass([playerItem class]) : @"<nil>", appState, delegate);
     id result = ((id (*)(id, SEL, id, id, id))gOrigTapInit)(self, cmd, playerItem, appState, delegate);
@@ -368,12 +371,14 @@ static id AMHookTapInit(id self, SEL cmd, id playerItem, id appState, id delegat
 }
 
 static BOOL AMHookTapIsEnabled(id self, SEL cmd) {
+    atomic_fetch_add_explicit(&gTapLifecycleEvents,1,memory_order_relaxed);
     BOOL enabled = ((BOOL (*)(id, SEL))gOrigTapIsEnabled)(self, cmd);
     /* counted in summary; avoid per-query log spam */
     return enabled;
 }
 
 static void AMHookTapStop(id self, SEL cmd) {
+    atomic_fetch_add_explicit(&gTapLifecycleEvents,1,memory_order_relaxed);
     AMLog(@"BMAudioTap stopProcessing self=%p", self);
     ((void (*)(id, SEL))gOrigTapStop)(self, cmd);
 }
