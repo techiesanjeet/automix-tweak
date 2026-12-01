@@ -1,6 +1,9 @@
 #import <UIKit/UIKit.h>
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
+#import <AudioToolbox/AudioToolbox.h>
+#import "fishhook.h"
+#include <time.h>
 #import <dlfcn.h>
 #import <stdarg.h>
 #import <objc/runtime.h>
@@ -35,6 +38,109 @@ static UIWindow *AMKeyWindow(void) {
         }
     }
     return UIApplication.sharedApplication.windows.firstObject;
+}
+
+
+static atomic_uint_fast64_t gAURenderCalls=0, gAURenderNormal=0, gAURenderSkip=0;
+static atomic_uint_fast64_t gAUStartCalls=0, gAUStartNormal=0, gAUStartSkip=0;
+static atomic_uint_fast64_t gAUSetPropertyCalls=0, gAUSetRenderCallbackCalls=0;
+static atomic_uintptr_t gNormalUnits[64], gSkipUnits[64];
+static atomic_uint_fast64_t gSkipUntilEpoch=0;
+static atomic_uint_fast64_t gUniqueRenderSignatures[256];
+static AudioOutputUnitStartProc gOrigAudioOutputUnitStart = NULL;
+static AudioUnitSetPropertyProc gOrigAudioUnitSetProperty = NULL;
+
+static BOOL AMInSkipWindow(void) {
+    return (uint64_t)time(NULL) <= atomic_load_explicit(&gSkipUntilEpoch, memory_order_relaxed);
+}
+static void AMMarkTrackSkip(void) {
+    atomic_store_explicit(&gSkipUntilEpoch, (uint64_t)time(NULL) + 15, memory_order_relaxed);
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        AMLog(@"AUDIO PHASE: track-skip window started (15 seconds)");
+    });
+}
+static void AMRememberUnit(atomic_uintptr_t *slots, AudioUnit unit) {
+    uintptr_t value=(uintptr_t)unit;
+    if (!value) return;
+    for (unsigned i=0;i<64;i++) {
+        uintptr_t seen=atomic_load_explicit(&slots[i], memory_order_relaxed);
+        if (seen==value) return;
+        if (seen==0 && atomic_compare_exchange_strong_explicit(&slots[i], &seen, value,
+                memory_order_relaxed, memory_order_relaxed)) return;
+    }
+}
+static NSString *AMUnitList(atomic_uintptr_t *slots) {
+    NSMutableArray *items=[NSMutableArray array];
+    for(unsigned i=0;i<64;i++){ uintptr_t p=atomic_load_explicit(&slots[i],memory_order_relaxed); if(p)[items addObject:[NSString stringWithFormat:@"%p",(void *)p]]; }
+    return items.count ? [items componentsJoinedByString:@", "] : @"<none>";
+}
+
+// Called by the existing AudioUnitRender interpose after the host render returns.
+// Only aggregate counters and first-seen signatures are recorded on the audio thread.
+void AMRecordAudioUnitRender(AudioUnit unit, UInt32 bus, UInt32 frames, AudioBufferList *buffers) {
+    BOOL skip=AMInSkipWindow();
+    atomic_fetch_add_explicit(&gAURenderCalls,1,memory_order_relaxed);
+    atomic_fetch_add_explicit(skip?&gAURenderSkip:&gAURenderNormal,1,memory_order_relaxed);
+    AMRememberUnit(skip?gSkipUnits:gNormalUnits,unit);
+    UInt32 count=buffers?buffers->mNumberBuffers:0, channels=0, bytes=0;
+    if(buffers) for(UInt32 i=0;i<count && i<8;i++){ channels += buffers->mBuffers[i].mNumberChannels; bytes += buffers->mBuffers[i].mDataByteSize; }
+    uint64_t h=((uint64_t)(uintptr_t)unit>>4) ^ ((uint64_t)bus<<48) ^ ((uint64_t)frames<<16) ^ ((uint64_t)count<<8) ^ channels ^ ((uint64_t)bytes<<1);
+    if(!h) h=1;
+    for(unsigned i=0;i<256;i++){
+        uint64_t seen=atomic_load_explicit(&gUniqueRenderSignatures[i],memory_order_relaxed);
+        if(seen==h) return;
+        if(seen==0 && atomic_compare_exchange_strong_explicit(&gUniqueRenderSignatures[i],&seen,h,memory_order_relaxed,memory_order_relaxed)){
+            dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0), ^{
+                AMLog(@"AudioUnitRender unique signature unit=%p bus=%u frames=%u buffers=%u channelsTotal=%u bytesTotal=%u phase=%@",
+                      unit,bus,frames,count,channels,bytes,skip?@"TRACK_SKIP":@"NORMAL");
+            });
+            return;
+        }
+    }
+}
+static OSStatus AMHookAudioOutputUnitStart(AudioUnit unit) {
+    BOOL skip=AMInSkipWindow();
+    atomic_fetch_add_explicit(&gAUStartCalls,1,memory_order_relaxed);
+    atomic_fetch_add_explicit(skip?&gAUStartSkip:&gAUStartNormal,1,memory_order_relaxed);
+    AMRememberUnit(skip?gSkipUnits:gNormalUnits,unit);
+    return gOrigAudioOutputUnitStart ? gOrigAudioOutputUnitStart(unit) : noErr;
+}
+static OSStatus AMHookAudioUnitSetProperty(AudioUnit unit, AudioUnitPropertyID property,
+    AudioUnitScope scope, AudioUnitElement element, const void *data, UInt32 size) {
+    atomic_fetch_add_explicit(&gAUSetPropertyCalls,1,memory_order_relaxed);
+    if(property==23) {
+        atomic_fetch_add_explicit(&gAUSetRenderCallbackCalls,1,memory_order_relaxed);
+        AURenderCallbackStruct cb={0};
+        if(data && size>=sizeof(cb)) memcpy(&cb,data,sizeof(cb));
+        BOOL skip=AMInSkipWindow();
+        AMRememberUnit(skip?gSkipUnits:gNormalUnits,unit);
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0), ^{
+            AMLog(@"AudioUnitSetProperty unit=%p property=%u (kAudioUnitProperty_SetRenderCallback) scope=%u element=%u size=%u callback=%p refCon=%p phase=%@",
+                unit,(unsigned)property,(unsigned)scope,(unsigned)element,(unsigned)size,
+                cb.inputProc,cb.inputProcRefCon,skip?@"TRACK_SKIP":@"NORMAL");
+        });
+    }
+    return gOrigAudioUnitSetProperty ? gOrigAudioUnitSetProperty(unit,property,scope,element,data,size) : kAudio_ParamError;
+}
+static void AMInstallCoreAudioHooks(void) {
+    struct rebinding r[2] = {
+        {"AudioOutputUnitStart",(void *)AMHookAudioOutputUnitStart,(void **)&gOrigAudioOutputUnitStart},
+        {"AudioUnitSetProperty",(void *)AMHookAudioUnitSetProperty,(void **)&gOrigAudioUnitSetProperty}
+    };
+    rebind_symbols(r,2);
+}
+static void AMAppendAudioSummary(void) {
+    AMLog(@"========== CORE AUDIO SUMMARY ==========");
+    AMLog(@"AudioUnitRender calls total=%llu normal=%llu trackSkip=%llu",
+        atomic_load(&gAURenderCalls),atomic_load(&gAURenderNormal),atomic_load(&gAURenderSkip));
+    AMLog(@"AudioOutputUnitStart calls total=%llu normal=%llu trackSkip=%llu",
+        atomic_load(&gAUStartCalls),atomic_load(&gAUStartNormal),atomic_load(&gAUStartSkip));
+    AMLog(@"AudioUnitSetProperty calls total=%llu; property-23 SetRenderCallback calls=%llu",
+        atomic_load(&gAUSetPropertyCalls),atomic_load(&gAUSetRenderCallbackCalls));
+    AMLog(@"Unique AudioUnits NORMAL: %@",AMUnitList(gNormalUnits));
+    AMLog(@"Unique AudioUnits TRACK_SKIP: %@",AMUnitList(gSkipUnits));
+    AMLog(@"BMAudioTap output callback events=%u",atomic_load(&gTapOutputEvents));
+    AMLog(@"========== END CORE AUDIO SUMMARY ==========");
 }
 
 static void AMShowLog(void) {
@@ -170,6 +276,11 @@ static IMP gOrigAVPlayerReplaceItem;
 static IMP gOrigAVPlayerPlay;
 static IMP gOrigAVPlayerPlayImmediately;
 static IMP gOrigAVPlayerSetRate;
+static atomic_uint gAVPlayerEvents=0;
+static void AMCountAVPlayerEvent(const char *kind, id player, id item) {
+    unsigned n=atomic_fetch_add_explicit(&gAVPlayerEvents,1,memory_order_relaxed)+1;
+    if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%p",kind,n,player,item);
+}
 
 static NSString *AMItemDescription(id item) {
     if (!item) return @"<nil>";
@@ -183,32 +294,32 @@ static NSString *AMItemDescription(id item) {
 }
 
 static id AMHookAVPlayerInitWithItem(id self, SEL cmd, id item) {
-    AMLog(@"AVPlayer initWithPlayerItem entered player=%p item=%p %@", self, item, AMItemDescription(item));
+    AMCountAVPlayerEvent("initWithPlayerItem",self,item);
     id result = ((id (*)(id, SEL, id))gOrigAVPlayerInitWithItem)(self, cmd, item);
-    AMLog(@"AVPlayer initWithPlayerItem returned player=%p result=%p", self, result);
+    
     return result;
 }
 
 static void AMHookAVPlayerReplaceItem(id self, SEL cmd, id item) {
-    AMLog(@"AVPlayer replaceCurrentItem player=%p newItem=%p %@", self, item, AMItemDescription(item));
+    AMCountAVPlayerEvent("replaceCurrentItem",self,item);
     ((void (*)(id, SEL, id))gOrigAVPlayerReplaceItem)(self, cmd, item);
 }
 
 static void AMHookAVPlayerPlay(id self, SEL cmd) {
     id item = ((id (*)(id, SEL))objc_msgSend)(self, @selector(currentItem));
-    AMLog(@"AVPlayer play player=%p item=%p %@", self, item, AMItemDescription(item));
+    AMCountAVPlayerEvent("play",self,item);
     ((void (*)(id, SEL))gOrigAVPlayerPlay)(self, cmd);
 }
 
 static void AMHookAVPlayerPlayImmediately(id self, SEL cmd, float rate) {
     id item = ((id (*)(id, SEL))objc_msgSend)(self, @selector(currentItem));
-    AMLog(@"AVPlayer playImmediatelyAtRate player=%p rate=%.3f item=%p %@", self, rate, item, AMItemDescription(item));
+    AMCountAVPlayerEvent("playImmediatelyAtRate",self,item);
     ((void (*)(id, SEL, float))gOrigAVPlayerPlayImmediately)(self, cmd, rate);
 }
 
 static void AMHookAVPlayerSetRate(id self, SEL cmd, float rate) {
     id item = ((id (*)(id, SEL))objc_msgSend)(self, @selector(currentItem));
-    AMLog(@"AVPlayer setRate player=%p rate=%.3f item=%p %@", self, rate, item, AMItemDescription(item));
+    AMCountAVPlayerEvent("setRate",self,item);
     ((void (*)(id, SEL, float))gOrigAVPlayerSetRate)(self, cmd, rate);
 }
 
@@ -253,7 +364,7 @@ static id AMHookTapInit(id self, SEL cmd, id playerItem, id appState, id delegat
 
 static BOOL AMHookTapIsEnabled(id self, SEL cmd) {
     BOOL enabled = ((BOOL (*)(id, SEL))gOrigTapIsEnabled)(self, cmd);
-    AMLog(@"BMAudioTap isEnabled self=%p result=%d", self, (int)enabled);
+    /* counted in summary; avoid per-query log spam */
     return enabled;
 }
 
@@ -568,7 +679,7 @@ static void AMDiagnosticsInit(void) {
         gLog = [NSMutableString new];
         gObservers = [NSMutableArray new];
         gHookedMethods = [NSMutableSet new];
-        AMLog(@"AutoMix diagnostics loaded; observation only; no private playback methods are called.");
+        AMLog(@"AutoMix consolidated audio diagnostics loaded; passive probes only.");\n        AMInstallCoreAudioHooks();
         AMObserveNotification(@"SGAutoMixStatusDidChangeNotification");
         AMObserveNotification(@"SGPlayerTransitionNotification");
         AMObserveNotification(@"SGPlayerTransitionEndedNotification");
