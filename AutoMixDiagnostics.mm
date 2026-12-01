@@ -4,6 +4,9 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import "fishhook.h"
 #include <time.h>
+#include <string.h>
+typedef OSStatus (*AMAudioOutputUnitStartFn)(AudioUnit);
+typedef OSStatus (*AMAudioUnitSetPropertyFn)(AudioUnit, AudioUnitPropertyID, AudioUnitScope, AudioUnitElement, const void *, UInt32);
 #import <dlfcn.h>
 #import <stdarg.h>
 #import <objc/runtime.h>
@@ -46,9 +49,11 @@ static atomic_uint_fast64_t gAUStartCalls=0, gAUStartNormal=0, gAUStartSkip=0;
 static atomic_uint_fast64_t gAUSetPropertyCalls=0, gAUSetRenderCallbackCalls=0;
 static atomic_uintptr_t gNormalUnits[64], gSkipUnits[64];
 static atomic_uint_fast64_t gSkipUntilEpoch=0;
+static atomic_uint gTapLifecycleEvents=0;
+static atomic_uint gTapOutputEvents=0;
 static atomic_uint_fast64_t gUniqueRenderSignatures[256];
-static AudioOutputUnitStartProc gOrigAudioOutputUnitStart = NULL;
-static AudioUnitSetPropertyProc gOrigAudioUnitSetProperty = NULL;
+static AMAudioOutputUnitStartFn gOrigAudioOutputUnitStart = NULL;
+static AMAudioUnitSetPropertyFn gOrigAudioUnitSetProperty = NULL;
 
 static BOOL AMInSkipWindow(void) {
     return (uint64_t)time(NULL) <= atomic_load_explicit(&gSkipUntilEpoch, memory_order_relaxed);
@@ -77,7 +82,7 @@ static NSString *AMUnitList(atomic_uintptr_t *slots) {
 
 // Called by the existing AudioUnitRender interpose after the host render returns.
 // Only aggregate counters and first-seen signatures are recorded on the audio thread.
-void AMRecordAudioUnitRender(AudioUnit unit, UInt32 bus, UInt32 frames, AudioBufferList *buffers) {
+extern "C" void AMRecordAudioUnitRender(AudioUnit unit, UInt32 bus, UInt32 frames, AudioBufferList *buffers) {
     BOOL skip=AMInSkipWindow();
     atomic_fetch_add_explicit(&gAURenderCalls,1,memory_order_relaxed);
     atomic_fetch_add_explicit(skip?&gAURenderSkip:&gAURenderNormal,1,memory_order_relaxed);
@@ -139,7 +144,7 @@ static void AMAppendAudioSummary(void) {
         atomic_load(&gAUSetPropertyCalls),atomic_load(&gAUSetRenderCallbackCalls));
     AMLog(@"Unique AudioUnits NORMAL: %@",AMUnitList(gNormalUnits));
     AMLog(@"Unique AudioUnits TRACK_SKIP: %@",AMUnitList(gSkipUnits));
-    AMLog(@"BMAudioTap output callback events=%u",atomic_load(&gTapOutputEvents));
+    AMLog(@"BMAudioTap lifecycle events=%u output callback events=%u",atomic_load(&gTapLifecycleEvents),atomic_load(&gTapOutputEvents));
     AMLog(@"========== END CORE AUDIO SUMMARY ==========");
 }
 
@@ -346,7 +351,7 @@ static IMP gOrigTapInit;
 static IMP gOrigTapIsEnabled;
 static IMP gOrigTapStop;
 static IMP gOrigMultiTapOutput;
-static atomic_uint gTapOutputEvents = 0;
+
 
 static void AMHookTapFactoryCreate(id self, SEL cmd, id playerItem, id completion) {
     AMLog(@"BMAudioTapFactory createAudioTapWithPlayerItem called factory=%p item=%p itemClass=%@ completion=%p",
