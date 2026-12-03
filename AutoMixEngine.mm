@@ -2,7 +2,8 @@
 #import <AudioToolbox/AudioToolbox.h>
 #import <stdint.h>
 #import <math.h>
-#import "fishhook.h"\nextern "C" void AMRecordAudioUnitRender(AudioUnit unit, UInt32 bus, UInt32 frames, AudioBufferList *buffers);
+#import "fishhook.h"
+extern "C" void AMRecordAudioUnitRender(AudioUnit unit, UInt32 bus, UInt32 frames, AudioBufferList *buffers);
 
 // ==========================================
 // 1. REAL-TIME AUDIO DSP ENGINE
@@ -32,7 +33,8 @@ static OSStatus custom_AudioUnitRender(
     UInt32                              inNumberFrames,
     AudioBufferList *                   ioData
 ) {
-    OSStatus status = orig_AudioUnitRender(inUnit, ioActionFlags, inTimeStamp, inOutputBusNumber, inNumberFrames, ioData);\n    AMRecordAudioUnitRender(inUnit, inOutputBusNumber, inNumberFrames, ioData);
+    OSStatus status = orig_AudioUnitRender(inUnit, ioActionFlags, inTimeStamp, inOutputBusNumber, inNumberFrames, ioData);
+    AMRecordAudioUnitRender(inUnit, inOutputBusNumber, inNumberFrames, ioData);
 
     if (status != noErr || ioData == NULL || !g_autoMixEnabled || !g_isCrossfading) {
         return status;
