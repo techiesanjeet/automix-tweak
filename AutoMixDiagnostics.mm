@@ -307,17 +307,6 @@ static void AMCountAVPlayerEvent(const char *kind, id player, id item) {
     if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%p",kind,n,player,item);
 }
 
-static NSString *AMItemDescription(id item) {
-    if (!item) return @"<nil>";
-    NSString *cls = NSStringFromClass([item class]);
-    if ([item isKindOfClass:AVPlayerItem.class]) {
-        AVPlayerItem *avItem = (AVPlayerItem *)item;
-        return [NSString stringWithFormat:@"%@ status=%ld duration=%.3f",
-            cls, (long)avItem.status, CMTimeGetSeconds(avItem.duration)];
-    }
-    return cls;
-}
-
 static id AMHookAVPlayerInitWithItem(id self, SEL cmd, id item) {
     AMCountAVPlayerEvent("initWithPlayerItem",self,item);
     id result = ((id (*)(id, SEL, id))gOrigAVPlayerInitWithItem)(self, cmd, item);
