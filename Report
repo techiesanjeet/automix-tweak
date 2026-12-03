@@ -1,19 +1,19 @@
 
-AutoMix diagnostics loaded; observation only; no private playback methods are called.
+AutoMix consolidated audio diagnostics loaded; passive probes only.
 --- snapshot: dylib load ---
-bundle=com.s.z version=9.1.90 build=919002269
-symbol SGAutoMixSupportedVersion: FOUND 0x11217b1ac
-symbol SGAutoMixEnabled: FOUND 0x11217b204
-symbol SGAutoMixUsesBeatMatching: FOUND 0x11217b214
-symbol SGAutoMixBlendSeconds: FOUND 0x11217b23c
-symbol SGAutoMixPlayerAvailable: FOUND 0x11217c29c
-symbol SGAutoMixApplyCurrentPlayback: FOUND 0x11217c340
-symbol SGAutoMixPlayerStateChanged: FOUND 0x11217d1a8
-symbol SGAutoMixSettingsChanged: FOUND 0x11217d544
-symbol SGAutoMixStatus: FOUND 0x11217d590
-symbol SGAutoMixLastTransition: FOUND 0x11217d5b8
-symbol SGAutoMixHasTransition: FOUND 0x11217b564
-symbol SGAutoMixConfiguration: FOUND 0x11217ba2c
+bundle=com.s.zx version=9.1.90 build=919002269
+symbol SGAutoMixSupportedVersion: FOUND 0x111e68edc
+symbol SGAutoMixEnabled: FOUND 0x111e68f34
+symbol SGAutoMixUsesBeatMatching: FOUND 0x111e68f54
+symbol SGAutoMixBlendSeconds: FOUND 0x111e68f7c
+symbol SGAutoMixPlayerAvailable: FOUND 0x111e6a1c4
+symbol SGAutoMixApplyCurrentPlayback: FOUND 0x111e6a290
+symbol SGAutoMixPlayerStateChanged: FOUND 0x111e6b528
+symbol SGAutoMixSettingsChanged: FOUND 0x111e6b97c
+symbol SGAutoMixStatus: FOUND 0x111e6b9c8
+symbol SGAutoMixLastTransition: FOUND 0x111e6b9f0
+symbol SGAutoMixHasTransition: FOUND 0x111e694d4
+symbol SGAutoMixConfiguration: FOUND 0x111e69954
 defaults[spotifyglass.automix]=<unset>
 defaults[spotifyglass.automix.savedPreferences]=<unset>
 defaults[spotifyglass.automix.style]=<unset>
@@ -23,73 +23,179 @@ defaults[audioCrossfade]=<unset>
 defaults[audioCrossfadeTime]=<unset>
 audioSession category=AVAudioSessionCategorySoloAmbient mode=AVAudioSessionModeDefault sampleRate=48000.0 outputLatency=0.0154
 audioOutput=Speaker type=Speaker
-audio-tap classes factory=0x1101c7d38 tap=0x1101c7ce8 multiTap=0x110106478
-audio-tap hook installed class=BMAudioTapFactory selector=createAudioTapWithPlayerItem:completion: original=0x109f20d90 replacement=0x11149f8b8
-audio-tap hook installed class=BMAudioTapFactory selector=initWithAudioTapDelegate:appStateObservable: original=0x104413ee8 replacement=0x11149fab4
-audio-tap hook installed class=BMAudioTap selector=audioTap original=0x10a1a0db8 replacement=0x11149fc54
-audio-tap upstream classes betamax=0x1101c7e28 playerSource=0x1101c8328
+audio-tap classes factory=0x10feb7d38 tap=0x10feb7ce8 multiTap=0x10fdf6478
+playback class inventory YourLibrary_FolderImpl.FolderPlaybackEffectHandler
+playback class inventory Widgets_WidgetIntentsServiceImpl.WidgetCommonPlayerImpl
+playback class inventory WatchPlatform_PlatformImpl.PlaybackSpeedStatePublisher
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerSessionManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerFactoryImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedBetamaxPlayerImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.SharedAudioPlaybackStateManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.PlaybackSpeedManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedContextPlayerPlaybackController
+playback class inventory WatchFeed_WatchFeedFeatureImpl.MultiPlayerSessionEffectHandler
+playback class inventory MData_PreviewPlaybackTraitExtensionKit.PreviewPlaybackTrait
+playback class inventory WatchFeed_ComponentImpl.WatchFeedEntryPointMultiplayerWrapper
+playback class inventory WatchFeed_ComponentImpl.WatchFeedEntryPointMultiplayerWrapperFactory
+playback class inventory VoiceAssistants_AudioSchemaRouterPluginImpl.AudioSchemaPlaybackExecutor
+playback class inventory VoiceAssistants_AudioSchemaRouterPluginImpl.AudioSchemaPlaybackHandler
+playback class inventory VideoRecommendations_VideoPlaybackImpl.VideoPlaybackHandlerImpl
+playback class inventory MData_HomePreviewPlaybackTraitExtensionKit.HomePreviewPlaybackTrait
+playback class inventory VideoRecommendations_ComponentImpl.MultiplayerPreviewVideoPlayerFactory
+playback class inventory Transcript_ReadAlongImpl.PlaybackSettingsTranslationLanguageClient
+playback class inventory Transcript_ReadAlongImpl.LoadPlaybackIdEffectHandler
+playback class inventory MData_PlaybackTraitExtensionKit.VideoPlaybackEntry
+playback class inventory _TtCC31MData_PlaybackTraitExtensionKit13PlaybackTrait14PlaybackOffset
+playback class inventory MData_PlaybackTraitExtensionKit.PlaybackTrait
+playback class inventory SocialListeningPartnerIntegrations_ControllerImpl.StopPlaybackEffectHandler
+playback class inventory SmartShuffle_CoreImpl.PlaybackSettingsClientImpl
+playback class inventory Share_PodcastSharingImpl.EpisodePlaybackInfoProviderImpl
+playback class inventory AudioPlayback_SettingsKit.NormalizationStateDataSource
+playback class inventory Search_FeatureImpl.PlaybackStateObserverProvider
+playback class inventory Search_FeatureImpl.PlaybackHandlingProvider
+playback class inventory Search_FeatureImpl.PlaybackHandler
+playback class inventory ReinventFree_TrackPreviewUpsellPageImpl.ChangePlaybackStateEffectHandler
+playback class inventory ReinventFree_ControllerUIImpl.PlaybackRestrictedUIPresenter
+playback class inventory ReinventFree_ControllerUIImpl.PlaybackRestrictedEducationEffectHandler
+playback class inventory Recaps_RecapsManagerImpl.ListPlatformPlaybackManagerImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotRecommendBackendDataLoaderImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotEventLoggerImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotCachedFilesContextProvider
+playback class inventory NowPlaying_ElementsKit.PlaybackOptionsButtonElementUI
+playback class inventory NowPlaying_ElementsKit.PlaybackControlsOverlayElementUI
+playback class inventory ProactivePlatforms_ProactiveRecsHandlerImpl.ProactiveRecsHandlerQuickstartPivotPlayerImpl
+playback class inventory ProactivePlatforms_IntentsDonationProviderImpl.IntentsDonationProviderDonationReplayerImpl
+playback class inventory PodcastUIPlatform_PodcastEpisodeRowImpl.PodcastEpisodeRowCellPlaybackParametersImplementation
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedMapperImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedUIPresenterImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedLoggingImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedInstrumentation
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedActionProviderImpl
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedImplementation
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedManagerImplementation
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedEsperantoClientImplementation
+playback class inventory PlaylistMixing_TransitionPlayerImpl.MixingTransitionPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.SmartShufflePlayerAdapter
+playback class inventory Playlist_ListEndpointPlayerImpl.SmartShuffleInteropImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.PlaylistPlatformPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.PlaybackSnapshotImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.ListEndpointPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.FactoryHelperImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.ContextPlayerHandlerImpl
+playback class inventory _TtCV58SwiftEsperanto_audio_player_esperanto_swift_endpoint_proto52Spotify_PlaybackEsperanto_Proto_PlaybackInfoResponseP33_32E4E7B1BF33D30C777AAF5F046519A513_StorageClass
+playback class inventory PlaybackControl_SleepTimerImpl.TimeProviderImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.DuckHandlerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerUbiquityController
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerManagerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerLogerImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerFlagManagerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.OptionsViewModelImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.OptionsPresenterImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.NudgePresenterImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.DataProviderImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerActionsProviderImplementation
+playback class inventory PlaybackControl_KeyboardShortcutsImpl.PlaybackKeyboardShortcutPlugin
+playback class inventory _TtCC38PlaybackControl_AudioVideoSwitcherImpl28VideoAgeAssuranceMonitorImplP33_D51A6B4FBF84678B2CCB38BA8A536D867Waiters
+playback class inventory PlaybackControl_AudioVideoSwitcherImpl.VideoAgeAssuranceMonitorImpl
+playback class inventory PlayTelemetry_PlaybackOopsUBIIntegrationImpl.PlaybackUBIInteractionObserver
+playback class inventory PlayTelemetry_PlaybackOopsInstrumentationImpl.PlaybackOopsInstrumentationNoop
+playback class inventory PlayTelemetry_BetamaxPlaybackOopsWiringImpl.MultiPlayerPlaybackStartOopsObserver
+playback class inventory PlayTelemetry_BetamaxPlaybackOopsWiringImpl.MultiPlayerPlaybackStartOopsObserverFactory
+playback class inventory PersonalizedEpisodes_PlaybackControlsKodiakImpl.STSPlaybackControlsWriter
+playback class inventory PersonalizedEpisodes_ContextMenuImpl.PlaybackControlsPlugin
+playback class inventory PersonalizedEpisodes_BriefPresetPickerPageImpl.URLAudioPreviewPlayerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.UriPlayerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.SystemScheduledTimerFactory
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.PlaybackReadinessPollerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.PlaybackControllerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.PlayCommandLatencyTrackerFactoryImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.PlayCommandLatencyTrackerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.PlayCommand
+playback class inventory PageMatch_SuccessPageImpl.PlaybackStopperImpl
+playback class inventory Offline_PlayableCacheImpl.PlayableCacheListPlayerImplementation
+playback class inventory Offline_DeadEndsUIImpl.PlaybackTimeoutGabitoLoggerImpl
+playback class inventory Offline_DeadEndsUIImpl.PlaybackTimeoutPresentationHandlerImpl
+playback class inventory NowPlaying_ElementsImpl.PlaybackOptionsControllerImpl
+playback class inventory NowPlaying_ElementsImpl.PlaybackOptionsButtonElementFactoryImpl
+playback class inventory NowPlaying_ElementsImpl.PlaybackControlsOverlayElementFactoryImpl
+playback class inventory NowPlaying_ContextMenuSettingsImpl.PlaybackSettingsPlugin
+playback class inventory MusicQuiz_SoundEffectImpl.SoundEffectPlayerImpl
+playback class inventory MusicQuiz_SoundEffectImpl.BackgroundMusicPlayerImpl
+playback class inventory MusicPlaybackSpeed_SpeedPreviewPlayerImpl.SpeedPreviewPlayerImpl
+playback class inventory MusicPlaybackSpeed_SpeedControlMessagingImpl.SpeedControlDialogPresenterImpl
+playback class inventory totalMatchesLogged=100 runtimeClassCount=117815
+audio-tap hook installed class=AVPlayer selector=initWithPlayerItem: original=0x1af6321b8 replacement=0x11119cab4
+audio-tap hook installed class=AVPlayer selector=replaceCurrentItemWithPlayerItem: original=0x1af638a84 replacement=0x11119cbcc
+audio-tap hook installed class=AVPlayer selector=play original=0x1af640ff0 replacement=0x11119cca8
+audio-tap hook installed class=AVPlayer selector=playImmediatelyAtRate: original=0x1af63b148 replacement=0x11119cd9c
+audio-tap hook installed class=AVPlayer selector=setRate: original=0x1af63ae60 replacement=0x11119cea0
+audio-tap hook installed class=BMAudioTapFactory selector=createAudioTapWithPlayerItem:completion: original=0x109c10d90 replacement=0x1111994a8
+audio-tap hook installed class=BMAudioTapFactory selector=initWithAudioTapDelegate:appStateObservable: original=0x104103ee8 replacement=0x1111996c4
+audio-tap hook installed class=BMAudioTap selector=audioTap original=0x109e90db8 replacement=0x111199864
+audio-tap upstream classes betamax=0x10feb7e28 playerSource=0x10feb8328
 runtime surface class=BMPlayerSource superclass=NSObject
-runtime method BMPlayerSource initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1089e8468
-runtime method BMPlayerSource startObservingPlayerPosition return=v types=v16@0:8 imp=0x10af29f5c
-runtime method BMPlayerSource recreatePlayer return=v types=v16@0:8 imp=0x10549eb88
-runtime method BMPlayerSource playerStatusChanged return=v types=v16@0:8 imp=0x106ca6c00
-runtime method BMPlayerSource playerItem return=@ types=@16@0:8 imp=0x1055dee4c
-runtime method BMPlayerSource loadPlayerItem return=v types=v16@0:8 imp=0x106359ee8
-runtime method BMPlayerSource currentPlayerItemChanged:object: return=v types=v32@0:8@16@24 imp=0x1031ff690
-runtime method BMPlayerSource didChangePlayerItemStatus:playerItem: return=v types=v32@0:8@16@24 imp=0x10534f67c
-runtime method BMPlayerSource didChangePlayerItemDuration:playerItem: return=v types=v32@0:8@16@24 imp=0x109efea34
-runtime method BMPlayerSource playerItemDidPlayToEndTime: return=v types=v24@0:8@16 imp=0x104b8a1f8
-runtime method BMPlayerSource playerItemFailedToPlayToEndTime:withError: return=v types=v32@0:8@16@24 imp=0x108e21104
-runtime method BMPlayerSource playerItemNewErrorLogEntry: return=v types=v24@0:8@16 imp=0x10a224c34
-runtime method BMPlayerSource playerItemNewAccessLogEntry: return=v types=v24@0:8@16 imp=0x10ad7c47c
-runtime method BMPlayerSource logAccessLogEntryForPlayerItem: return=v types=v24@0:8@16 imp=0x109fb5660
-runtime method BMPlayerSource loadSubtitlesAsynchronouslyWithPlayerItem: return=v types=v24@0:8@16 imp=0x104b07f6c
-runtime method BMPlayerSource setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x108ecdae8
-runtime method BMPlayerSource refreshAudioTrackForPlayerItem: return=v types=v24@0:8@16 imp=0x107c60244
-runtime method BMPlayerSource applyAudioFadeInWithDuration:playerItem: return=v types=v32@0:8d16@24 imp=0x107f315e8
-runtime method BMPlayerSource isAudioDisabled return=B types=B16@0:8 imp=0x10932fb20
-runtime method BMPlayerSource setAudioDisabled: return=v types=v20@0:8B16 imp=0x105073568
-runtime method BMPlayerSource setAudioRenderingState: return=v types=v24@0:8q16 imp=0x109aaa0bc
-runtime method BMPlayerSource enableAudioTap: return=v types=v20@0:8B16 imp=0x10624dc00
-runtime method BMPlayerSource setupAudioFadeInForPlayerItem: return=v types=v24@0:8@16 imp=0x10553b840
-runtime method BMPlayerSource updateAudioTapForPlayerItem: return=v types=v24@0:8@16 imp=0x1067eac64
-runtime method BMPlayerSource setMaxResolutionForPlayerItem: return=v types=v24@0:8@16 imp=0x10b05e3d8
-runtime method BMPlayerSource setSpatialAudioForPlayerItem: return=v types=v24@0:8@16 imp=0x1077f1d20
-runtime method BMPlayerSource setBufferDurationForPlayerItem: return=v types=v24@0:8@16 imp=0x106a81cfc
-runtime method BMPlayerSource setItemContainer: return=v types=v24@0:8@16 imp=0x10a85fde4
-runtime method BMPlayerSource shouldEnableAudioTap return=B types=B16@0:8 imp=0x103080c30
-runtime method BMPlayerSource setShouldEnableAudioTap: return=v types=v20@0:8B16 imp=0x109a7eea4
-runtime method BMPlayerSource playerConfiguration return=@ types=@16@0:8 imp=0x10876db54
-runtime method BMPlayerSource setPlayerConfiguration: return=v types=v24@0:8@16 imp=0x109658f04
-runtime method BMPlayerSource audioTapFactory return=@ types=@16@0:8 imp=0x107e65254
-runtime method BMPlayerSource setAudioTapFactory: return=v types=v24@0:8@16 imp=0x105f0d6c8
-runtime method BMPlayerSource player return=@ types=@16@0:8 imp=0x103b4206c
-runtime method BMPlayerSource setPlayer: return=v types=v24@0:8@16 imp=0x103a436fc
-runtime method BMPlayerSource audioRenderingState return=q types=q16@0:8 imp=0x107949720
-runtime method BMPlayerSource preferredAudioLanguage return=@ types=@16@0:8 imp=0x1048689c0
-runtime method BMPlayerSource itemContainerFactory return=@ types=@16@0:8 imp=0x1059a8178
-runtime method BMPlayerSource setItemContainerFactory: return=v types=v24@0:8@16 imp=0x103af63dc
-runtime method BMPlayerSource playerItemObservableFactory return=@ types=@16@0:8 imp=0x108447de8
-runtime method BMPlayerSource setPlayerItemObservableFactory: return=v types=v24@0:8@16 imp=0x107927388
-runtime method BMPlayerSource itemContainer return=@ types=@16@0:8 imp=0x107810014
-runtime method BMPlayerSource audioTap return=@ types=@16@0:8 imp=0x108374af0
-runtime method BMPlayerSource setAudioTap: return=v types=v24@0:8@16 imp=0x108128954
-runtime method BMPlayerSource playerPositionQueue return=@ types=@16@0:8 imp=0x108b722c8
-runtime method BMPlayerSource setPlayerPositionQueue: return=v types=v24@0:8@16 imp=0x10419fed4
-runtime method BMPlayerSource playerItemObservable return=@ types=@16@0:8 imp=0x10a1bedb8
-runtime method BMPlayerSource setPlayerItemObservable: return=v types=v24@0:8@16 imp=0x10319b618
-runtime method BMPlayerSource playerTrackSelectorFactory return=@ types=@16@0:8 imp=0x10745cac4
-runtime method BMPlayerSource setPlayerTrackSelectorFactory: return=v types=v24@0:8@16 imp=0x10b16fe7c
-runtime method BMPlayerSource playerTrackSelector return=@ types=@16@0:8 imp=0x107c8e1ec
-runtime method BMPlayerSource setPlayerTrackSelector: return=v types=v24@0:8@16 imp=0x10406a2b0
-runtime method BMPlayerSource audioFadeInDuration return=d types=d16@0:8 imp=0x10a4820e4
-runtime method BMPlayerSource setAudioFadeInDuration: return=v types=v24@0:8d16 imp=0x106049138
-runtime method BMPlayerSource didApplyFadeInForCurrentItem return=B types=B16@0:8 imp=0x10a57ce38
-runtime method BMPlayerSource setDidApplyFadeInForCurrentItem: return=v types=v20@0:8B16 imp=0x106caac7c
-runtime method BMPlayerSource playerPositionObserverCancellationToken return=@ types=@16@0:8 imp=0x103d09da0
-runtime method BMPlayerSource setPlayerPositionObserverCancellationToken: return=v types=v24@0:8@16 imp=0x106417a48
-runtime method BMPlayerSource itemWaitingForAudioTap return=@ types=@16@0:8 imp=0x10327fd48
-runtime method BMPlayerSource setItemWaitingForAudioTap: return=v types=v24@0:8@16 imp=0x1067e76d4
+runtime method BMPlayerSource initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1086d8468
+runtime method BMPlayerSource startObservingPlayerPosition return=v types=v16@0:8 imp=0x10ac19f5c
+runtime method BMPlayerSource recreatePlayer return=v types=v16@0:8 imp=0x10518eb88
+runtime method BMPlayerSource playerStatusChanged return=v types=v16@0:8 imp=0x106996c00
+runtime method BMPlayerSource playerItem return=@ types=@16@0:8 imp=0x1052cee4c
+runtime method BMPlayerSource loadPlayerItem return=v types=v16@0:8 imp=0x106049ee8
+runtime method BMPlayerSource currentPlayerItemChanged:object: return=v types=v32@0:8@16@24 imp=0x102eef690
+runtime method BMPlayerSource didChangePlayerItemStatus:playerItem: return=v types=v32@0:8@16@24 imp=0x10503f67c
+runtime method BMPlayerSource didChangePlayerItemDuration:playerItem: return=v types=v32@0:8@16@24 imp=0x109beea34
+runtime method BMPlayerSource playerItemDidPlayToEndTime: return=v types=v24@0:8@16 imp=0x10487a1f8
+runtime method BMPlayerSource playerItemFailedToPlayToEndTime:withError: return=v types=v32@0:8@16@24 imp=0x108b11104
+runtime method BMPlayerSource playerItemNewErrorLogEntry: return=v types=v24@0:8@16 imp=0x109f14c34
+runtime method BMPlayerSource playerItemNewAccessLogEntry: return=v types=v24@0:8@16 imp=0x10aa6c47c
+runtime method BMPlayerSource logAccessLogEntryForPlayerItem: return=v types=v24@0:8@16 imp=0x109ca5660
+runtime method BMPlayerSource loadSubtitlesAsynchronouslyWithPlayerItem: return=v types=v24@0:8@16 imp=0x1047f7f6c
+runtime method BMPlayerSource setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x108bbdae8
+runtime method BMPlayerSource refreshAudioTrackForPlayerItem: return=v types=v24@0:8@16 imp=0x107950244
+runtime method BMPlayerSource applyAudioFadeInWithDuration:playerItem: return=v types=v32@0:8d16@24 imp=0x107c215e8
+runtime method BMPlayerSource isAudioDisabled return=B types=B16@0:8 imp=0x10901fb20
+runtime method BMPlayerSource setAudioDisabled: return=v types=v20@0:8B16 imp=0x104d63568
+runtime method BMPlayerSource setAudioRenderingState: return=v types=v24@0:8q16 imp=0x10979a0bc
+runtime method BMPlayerSource enableAudioTap: return=v types=v20@0:8B16 imp=0x105f3dc00
+runtime method BMPlayerSource setupAudioFadeInForPlayerItem: return=v types=v24@0:8@16 imp=0x10522b840
+runtime method BMPlayerSource updateAudioTapForPlayerItem: return=v types=v24@0:8@16 imp=0x1064dac64
+runtime method BMPlayerSource setMaxResolutionForPlayerItem: return=v types=v24@0:8@16 imp=0x10ad4e3d8
+runtime method BMPlayerSource setSpatialAudioForPlayerItem: return=v types=v24@0:8@16 imp=0x1074e1d20
+runtime method BMPlayerSource setBufferDurationForPlayerItem: return=v types=v24@0:8@16 imp=0x106771cfc
+runtime method BMPlayerSource setItemContainer: return=v types=v24@0:8@16 imp=0x10a54fde4
+runtime method BMPlayerSource shouldEnableAudioTap return=B types=B16@0:8 imp=0x102d70c30
+runtime method BMPlayerSource setShouldEnableAudioTap: return=v types=v20@0:8B16 imp=0x10976eea4
+runtime method BMPlayerSource playerConfiguration return=@ types=@16@0:8 imp=0x10845db54
+runtime method BMPlayerSource setPlayerConfiguration: return=v types=v24@0:8@16 imp=0x109348f04
+runtime method BMPlayerSource audioTapFactory return=@ types=@16@0:8 imp=0x107b55254
+runtime method BMPlayerSource setAudioTapFactory: return=v types=v24@0:8@16 imp=0x105bfd6c8
+runtime method BMPlayerSource player return=@ types=@16@0:8 imp=0x10383206c
+runtime method BMPlayerSource setPlayer: return=v types=v24@0:8@16 imp=0x1037336fc
+runtime method BMPlayerSource audioRenderingState return=q types=q16@0:8 imp=0x107639720
+runtime method BMPlayerSource preferredAudioLanguage return=@ types=@16@0:8 imp=0x1045589c0
+runtime method BMPlayerSource itemContainerFactory return=@ types=@16@0:8 imp=0x105698178
+runtime method BMPlayerSource setItemContainerFactory: return=v types=v24@0:8@16 imp=0x1037e63dc
+runtime method BMPlayerSource playerItemObservableFactory return=@ types=@16@0:8 imp=0x108137de8
+runtime method BMPlayerSource setPlayerItemObservableFactory: return=v types=v24@0:8@16 imp=0x107617388
+runtime method BMPlayerSource itemContainer return=@ types=@16@0:8 imp=0x107500014
+runtime method BMPlayerSource audioTap return=@ types=@16@0:8 imp=0x108064af0
+runtime method BMPlayerSource setAudioTap: return=v types=v24@0:8@16 imp=0x107e18954
+runtime method BMPlayerSource playerPositionQueue return=@ types=@16@0:8 imp=0x1088622c8
+runtime method BMPlayerSource setPlayerPositionQueue: return=v types=v24@0:8@16 imp=0x103e8fed4
+runtime method BMPlayerSource playerItemObservable return=@ types=@16@0:8 imp=0x109eaedb8
+runtime method BMPlayerSource setPlayerItemObservable: return=v types=v24@0:8@16 imp=0x102e8b618
+runtime method BMPlayerSource playerTrackSelectorFactory return=@ types=@16@0:8 imp=0x10714cac4
+runtime method BMPlayerSource setPlayerTrackSelectorFactory: return=v types=v24@0:8@16 imp=0x10ae5fe7c
+runtime method BMPlayerSource playerTrackSelector return=@ types=@16@0:8 imp=0x10797e1ec
+runtime method BMPlayerSource setPlayerTrackSelector: return=v types=v24@0:8@16 imp=0x103d5a2b0
+runtime method BMPlayerSource audioFadeInDuration return=d types=d16@0:8 imp=0x10a1720e4
+runtime method BMPlayerSource setAudioFadeInDuration: return=v types=v24@0:8d16 imp=0x105d39138
+runtime method BMPlayerSource didApplyFadeInForCurrentItem return=B types=B16@0:8 imp=0x10a26ce38
+runtime method BMPlayerSource setDidApplyFadeInForCurrentItem: return=v types=v20@0:8B16 imp=0x10699ac7c
+runtime method BMPlayerSource playerPositionObserverCancellationToken return=@ types=@16@0:8 imp=0x1039f9da0
+runtime method BMPlayerSource setPlayerPositionObserverCancellationToken: return=v types=v24@0:8@16 imp=0x106107a48
+runtime method BMPlayerSource itemWaitingForAudioTap return=@ types=@16@0:8 imp=0x102f6fd48
+runtime method BMPlayerSource setItemWaitingForAudioTap: return=v types=v24@0:8@16 imp=0x1064d76d4
 runtime property BMPlayerSource itemContainerFactory attrs=T@"BMPlayerSourceItemContainerFactory",&,N,V_itemContainerFactory
 runtime property BMPlayerSource playerConfiguration attrs=T@"<BMPlayerConfiguration>",&,N,V_playerConfiguration
 runtime property BMPlayerSource playerItemObservableFactory attrs=T@"BMPlayerItemNotificationObservableFactory",&,N,V_playerItemObservableFactory
@@ -128,21 +234,21 @@ runtime ivar BMPlayerSource _audioFadeInDuration type=d offset=232
 runtime ivar BMPlayerSource _playerPositionObserverCancellationToken type=@ offset=240
 runtime ivar BMPlayerSource _itemWaitingForAudioTap type=@"AVPlayerItem" offset=248
 runtime surface class=BMBetamaxPlayerImpl superclass=NSObject
-runtime method BMBetamaxPlayerImpl initWithPlaybackSessionFactory:playerSource:surfaceManager:playbackIdentityFactory:applicationStateObservable:audioSessionObservable:displayViewProvider:audioTapDelegate:seekPanelFactory: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1069df70c
-runtime method BMBetamaxPlayerImpl setIsAudioDisabled: return=v types=v20@0:8B16 imp=0x10af6c50c
-runtime method BMBetamaxPlayerImpl isAudioDisabled return=B types=B16@0:8 imp=0x1065f0f38
-runtime method BMBetamaxPlayerImpl setAudioRenderingState: return=v types=v24@0:8q16 imp=0x108335f6c
-runtime method BMBetamaxPlayerImpl audioRenderingState return=q types=q16@0:8 imp=0x1086225d8
-runtime method BMBetamaxPlayerImpl enableAudioTap: return=v types=v20@0:8B16 imp=0x103d3ab04
-runtime method BMBetamaxPlayerImpl setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x1047a9e40
-runtime method BMBetamaxPlayerImpl preferredAudioLanguage return=@ types=@16@0:8 imp=0x108ae5e48
-runtime method BMBetamaxPlayerImpl audioSessionInterruptionBegan return=v types=v16@0:8 imp=0x1042b7bd4
-runtime method BMBetamaxPlayerImpl audioSessionInterruptionEnded return=v types=v16@0:8 imp=0x10b0e7f24
-runtime method BMBetamaxPlayerImpl playerSource return=@ types=@16@0:8 imp=0x105709a60
-runtime method BMBetamaxPlayerImpl setPlayerSource: return=v types=v24@0:8@16 imp=0x109426644
-runtime method BMBetamaxPlayerImpl setApplicationStateObservable: return=v types=v24@0:8@16 imp=0x10a4ee314
-runtime method BMBetamaxPlayerImpl audioSessionObservable return=@ types=@16@0:8 imp=0x10b2f8980
-runtime method BMBetamaxPlayerImpl setAudioSessionObservable: return=v types=v24@0:8@16 imp=0x1038958bc
+runtime method BMBetamaxPlayerImpl initWithPlaybackSessionFactory:playerSource:surfaceManager:playbackIdentityFactory:applicationStateObservable:audioSessionObservable:displayViewProvider:audioTapDelegate:seekPanelFactory: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1066cf70c
+runtime method BMBetamaxPlayerImpl setIsAudioDisabled: return=v types=v20@0:8B16 imp=0x10ac5c50c
+runtime method BMBetamaxPlayerImpl isAudioDisabled return=B types=B16@0:8 imp=0x1062e0f38
+runtime method BMBetamaxPlayerImpl setAudioRenderingState: return=v types=v24@0:8q16 imp=0x108025f6c
+runtime method BMBetamaxPlayerImpl audioRenderingState return=q types=q16@0:8 imp=0x1083125d8
+runtime method BMBetamaxPlayerImpl enableAudioTap: return=v types=v20@0:8B16 imp=0x103a2ab04
+runtime method BMBetamaxPlayerImpl setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x104499e40
+runtime method BMBetamaxPlayerImpl preferredAudioLanguage return=@ types=@16@0:8 imp=0x1087d5e48
+runtime method BMBetamaxPlayerImpl audioSessionInterruptionBegan return=v types=v16@0:8 imp=0x103fa7bd4
+runtime method BMBetamaxPlayerImpl audioSessionInterruptionEnded return=v types=v16@0:8 imp=0x10add7f24
+runtime method BMBetamaxPlayerImpl playerSource return=@ types=@16@0:8 imp=0x1053f9a60
+runtime method BMBetamaxPlayerImpl setPlayerSource: return=v types=v24@0:8@16 imp=0x109116644
+runtime method BMBetamaxPlayerImpl setApplicationStateObservable: return=v types=v24@0:8@16 imp=0x10a1de314
+runtime method BMBetamaxPlayerImpl audioSessionObservable return=@ types=@16@0:8 imp=0x10afe8980
+runtime method BMBetamaxPlayerImpl setAudioSessionObservable: return=v types=v24@0:8@16 imp=0x1035858bc
 runtime property BMBetamaxPlayerImpl playerSource attrs=T@"BMPlayerSource",&,N,V_playerSource
 runtime property BMBetamaxPlayerImpl audioSessionObservable attrs=T@"<BMAudioSessionInterruptionObservable>",&,N,V_audioSessionObservable
 runtime property BMBetamaxPlayerImpl isAudioDisabled attrs=TB,N
@@ -150,91 +256,192 @@ runtime property BMBetamaxPlayerImpl audioRenderingState attrs=Tq,N
 runtime property BMBetamaxPlayerImpl preferredAudioLanguage attrs=T@"NSString",C,N
 runtime ivar BMBetamaxPlayerImpl _playerSource type=@"BMPlayerSource" offset=24
 runtime ivar BMBetamaxPlayerImpl _audioSessionObservable type=@"<BMAudioSessionInterruptionObservable>" offset=56
-audio-tap hook installed class=BMBetamaxPlayerImpl selector=enableAudioTap: original=0x103d3ab04 replacement=0x1114a09f4
-audio-tap hook installed class=BMPlayerSource selector=enableAudioTap: original=0x10624dc00 replacement=0x1114a0ab4
-audio-tap hook installed class=BMPlayerSource selector=setShouldEnableAudioTap: original=0x109a7eea4 replacement=0x1114a0b74
-audio-tap hook installed class=BMPlayerSource selector=shouldEnableAudioTap original=0x103080c30 replacement=0x1114a0c34
-audio-tap hook installed class=BMPlayerSource selector=updateAudioTapForPlayerItem: original=0x1067eac64 replacement=0x1114a0cfc
-audio-tap hook installed class=BMPlayerSource selector=setItemWaitingForAudioTap: original=0x1067e76d4 replacement=0x1114a1030
-audio-tap hook installed class=BMPlayerSource selector=playerItem original=0x1055dee4c replacement=0x1114a11f4
-audio-tap hook installed class=BMPlayerSource selector=loadPlayerItem original=0x106359ee8 replacement=0x1114a14d4
-audio-tap hook installed class=BMPlayerSource selector=currentPlayerItemChanged:object: original=0x1031ff690 replacement=0x1114a1590
-audio-tap hook installed class=BMPlayerSource selector=didChangePlayerItemStatus:playerItem: original=0x10534f67c replacement=0x1114a1878
-audio-tap hook installed class=BMPlayerSource selector=itemContainer original=0x107810014 replacement=0x1114a1b60
-audio-tap hook installed class=BMPlayerSource selector=player original=0x103b4206c replacement=0x1114a1d54
-audio-tap hook installed class=BMBetamaxPlayerImpl selector=playerSource original=0x105709a60 replacement=0x1114a1f48
-audio-tap hook installed class=BMPlayerSource selector=initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: original=0x1089e8468 replacement=0x1114a213c
-audio-tap hook installed class=BMBetamaxPlayerImpl selector=setPlayerSource: original=0x109426644 replacement=0x1114a2570
-audio-tap hook installed class=BMAudioTap selector=initWithPlayerItem:appStateObservable:delegate: original=0x10a30f3d4 replacement=0x1114a2750
-audio-tap hook installed class=BMAudioTap selector=isEnabled original=0x107e5e8ac replacement=0x1114a2a10
-audio-tap hook installed class=BMAudioTap selector=stopProcessing original=0x109a360a8 replacement=0x1114a2ad8
-audio-tap hook installed class=MultiPlayer_PlayerImpl.MultiPlayerAudioTap selector=audioTapDidEmitOutput: original=0x109a92f4c replacement=0x1114a2b78
-notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112d36140> userInfo={
+audio-tap hook installed class=BMBetamaxPlayerImpl selector=enableAudioTap: original=0x103a2ab04 replacement=0x11119a604
+audio-tap hook installed class=BMPlayerSource selector=enableAudioTap: original=0x105f3dc00 replacement=0x11119a6c4
+audio-tap hook installed class=BMPlayerSource selector=setShouldEnableAudioTap: original=0x10976eea4 replacement=0x11119a784
+audio-tap hook installed class=BMPlayerSource selector=shouldEnableAudioTap original=0x102d70c30 replacement=0x11119a844
+audio-tap hook installed class=BMPlayerSource selector=updateAudioTapForPlayerItem: original=0x1064dac64 replacement=0x11119a90c
+audio-tap hook installed class=BMPlayerSource selector=setItemWaitingForAudioTap: original=0x1064d76d4 replacement=0x11119ac40
+audio-tap hook installed class=BMPlayerSource selector=playerItem original=0x1052cee4c replacement=0x11119ae04
+audio-tap hook installed class=BMPlayerSource selector=loadPlayerItem original=0x106049ee8 replacement=0x11119b0e4
+audio-tap hook installed class=BMPlayerSource selector=currentPlayerItemChanged:object: original=0x102eef690 replacement=0x11119b1a0
+audio-tap hook installed class=BMPlayerSource selector=didChangePlayerItemStatus:playerItem: original=0x10503f67c replacement=0x11119b488
+audio-tap hook installed class=BMPlayerSource selector=itemContainer original=0x107500014 replacement=0x11119b770
+audio-tap hook installed class=BMPlayerSource selector=player original=0x10383206c replacement=0x11119b964
+audio-tap hook installed class=BMBetamaxPlayerImpl selector=playerSource original=0x1053f9a60 replacement=0x11119bb58
+audio-tap hook installed class=BMPlayerSource selector=initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: original=0x1086d8468 replacement=0x11119bd4c
+audio-tap hook installed class=BMBetamaxPlayerImpl selector=setPlayerSource: original=0x109116644 replacement=0x11119c180
+audio-tap hook installed class=BMAudioTap selector=initWithPlayerItem:appStateObservable:delegate: original=0x109fff3d4 replacement=0x11119c360
+audio-tap hook installed class=BMAudioTap selector=isEnabled original=0x107b4e8ac replacement=0x11119c640
+audio-tap hook installed class=BMAudioTap selector=stopProcessing original=0x1097260a8 replacement=0x11119c6f4
+audio-tap hook installed class=MultiPlayer_PlayerImpl.MultiPlayerAudioTap selector=audioTapDidEmitOutput: original=0x109782f4c replacement=0x11119c7a8
+notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112a21930> userInfo={
 }
-audio-tap classes factory=0x1101c7d38 tap=0x1101c7ce8 multiTap=0x110106478
-audio-tap upstream classes betamax=0x1101c7e28 playerSource=0x1101c8328
+audio-tap classes factory=0x10feb7d38 tap=0x10feb7ce8 multiTap=0x10fdf6478
+playback class inventory _TtGC7Combine11ConduitBaseV63SwiftEsperanto_playback_settings_esperanto_swift_messages_proto53Spotify_PlaybackSettings_Esperanto_Proto_ShuffleStateOs5Never_
+playback class inventory _TtGC7CombineP10$1a8c0171821AbstractCombineLatestTGSqV22NowPlaying_ElementsKit13PlaybackState_GSqOS1_23PlayButtonAnimationType__Os5NeverGCGVOS_10Publishers16RemoveDuplicates_GVS5_13CombineLatest_GVS_12AnyPublisherGSqS2__S4__GS8_GSqS3__S4____P10$1a8c00a985Inner_GS7__GS8_GSqS2__S4__GS8_GSqS3__S4____GCOS_11Subscribers4Sink_TGSqS2__GSqS3___S4____
+playback class inventory _TtGC7Combine14FilterProducerGCOS_11Subscribers4Sink_TGSqV22NowPlaying_ElementsKit13PlaybackState_GSqOS3_23PlayButtonAnimationType__Os5Never_TGSqS4__GSqS5___TGSqS4__GSqS5___S6_FTTGSqS4__GSqS5___TGSqS4__GSqS5____Sb_
+playback class inventory _TtGC7Combine16PublisherBoxBaseGSqV22NowPlaying_ElementsKit13PlaybackState_Os5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseV30MultiPlayer_PageBoundPlayerAPI31PageBoundPlayerReportingContextOs5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseO34MusicPlaybackSpeed_SpeedControlAPI15SpeedBadgeStateOs5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseGSqV43EntitySegments_DynamicTimestampProviderImpl12PlaybackInfo_Os5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseO37PlaybackControl_AudioVideoSwitcherAPI23VideoAgeAssuranceResultOs5Never_
+playback class inventory _TtGC7Combine11ConduitBaseV63SwiftEsperanto_playback_settings_esperanto_swift_messages_proto60Spotify_PlaybackSettings_Esperanto_Proto_GetSettingsResponseOs5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseV63SwiftEsperanto_playback_settings_esperanto_swift_messages_proto60Spotify_PlaybackSettings_Esperanto_Proto_StreamSettingChangeOs5Never_
+playback class inventory _TtGC7Combine11ConduitBaseV27NowPlaying_PublishersKitAPI21PlaybackControlsStateOs5Never_
+playback class inventory _TtGC7Combine16PublisherBoxBaseV27NowPlaying_PublishersKitAPI21PlaybackControlsStateOs5Never_
+playback class inventory _TtGC7Combine11ConduitBaseGSqV30PlaybackControl_SleepTimerImpl14SleepTimerData_Os5Never_
+playback class inventory _TtGC7Combine11ConduitBaseVC30PlaybackControl_SleepTimerImpl28SleepTimerUbiquityControllerP10$10d8118a419QueueSleepTimerDataOs5Never_
+playback class inventory _TtGC7Combine14FilterProducerGVCS_P10$1a8c0171821AbstractCombineLatest4SideTVC30PlaybackControl_SleepTimerImpl28SleepTimerUbiquityControllerP10$10d8118a419QueueSleepTimerDataGSqPSo26SPTConnectAggregatorEntity___Os5NeverGCOS_11Subscribers4Sink_TS5_GSqPS6____S7___S5__S5_S5_S7_FTS5_S5__Sb_
+playback class inventory _TtGC7CombineP10$1a8c0171821AbstractCombineLatestTVC30PlaybackControl_SleepTimerImpl28SleepTimerUbiquityControllerP10$10d8118a419QueueSleepTimerDataGSqPSo26SPTConnectAggregatorEntity___Os5NeverGCOS_11Subscribers4Sink_TS3_GSqPS4____S5___
+playback class inventory _TtGC7Combine14FilterProducerGCOS_11Subscribers4Sink_GSqV30PlaybackControl_SleepTimerImpl14SleepTimerData_Os5Never_GSqS4__GSqS4__S5_FTGSqS4__GSqS4___Sb_
+playback class inventory YourLibrary_FolderImpl.FolderPlaybackEffectHandler
+playback class inventory Widgets_WidgetIntentsServiceImpl.WidgetCommonPlayerImpl
+playback class inventory WatchPlatform_PlatformImpl.PlaybackSpeedStatePublisher
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerSessionManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerFactoryImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedMultiPlayerImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedBetamaxPlayerImpl
+playback class inventory WatchFeed_WatchFeedFeatureImpl.SharedAudioPlaybackStateManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.PlaybackSpeedManager
+playback class inventory WatchFeed_WatchFeedFeatureImpl.WatchFeedContextPlayerPlaybackController
+playback class inventory WatchFeed_WatchFeedFeatureImpl.MultiPlayerSessionEffectHandler
+playback class inventory MData_PreviewPlaybackTraitExtensionKit.PreviewPlaybackTrait
+playback class inventory WatchFeed_ComponentImpl.WatchFeedEntryPointMultiplayerWrapper
+playback class inventory WatchFeed_ComponentImpl.WatchFeedEntryPointMultiplayerWrapperFactory
+playback class inventory VoiceAssistants_AudioSchemaRouterPluginImpl.AudioSchemaPlaybackExecutor
+playback class inventory VoiceAssistants_AudioSchemaRouterPluginImpl.AudioSchemaPlaybackHandler
+playback class inventory VideoRecommendations_VideoPlaybackImpl.VideoPlaybackHandlerImpl
+playback class inventory MData_HomePreviewPlaybackTraitExtensionKit.HomePreviewPlaybackTrait
+playback class inventory VideoRecommendations_ComponentImpl.MultiplayerPreviewVideoPlayerFactory
+playback class inventory Transcript_ReadAlongImpl.PlaybackSettingsTranslationLanguageClient
+playback class inventory Transcript_ReadAlongImpl.LoadPlaybackIdEffectHandler
+playback class inventory MData_PlaybackTraitExtensionKit.VideoPlaybackEntry
+playback class inventory _TtCC31MData_PlaybackTraitExtensionKit13PlaybackTrait14PlaybackOffset
+playback class inventory MData_PlaybackTraitExtensionKit.PlaybackTrait
+playback class inventory SocialListeningPartnerIntegrations_ControllerImpl.StopPlaybackEffectHandler
+playback class inventory SmartShuffle_CoreImpl.PlaybackSettingsClientImpl
+playback class inventory Share_PodcastSharingImpl.EpisodePlaybackInfoProviderImpl
+playback class inventory AudioPlayback_SettingsKit.NormalizationStateDataSource
+playback class inventory Search_FeatureImpl.PlaybackStateObserverProvider
+playback class inventory Search_FeatureImpl.PlaybackHandlingProvider
+playback class inventory Search_FeatureImpl.PlaybackHandler
+playback class inventory ReinventFree_TrackPreviewUpsellPageImpl.ChangePlaybackStateEffectHandler
+playback class inventory ReinventFree_ControllerUIImpl.PlaybackRestrictedUIPresenter
+playback class inventory ReinventFree_ControllerUIImpl.PlaybackRestrictedEducationEffectHandler
+playback class inventory Recaps_RecapsManagerImpl.ListPlatformPlaybackManagerImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotRecommendBackendDataLoaderImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotEventLoggerImpl
+playback class inventory QuickstartPivot_PlayerImpl.QuickstartPivotCachedFilesContextProvider
+playback class inventory NowPlaying_ElementsKit.PlaybackOptionsButtonElementUI
+playback class inventory NowPlaying_ElementsKit.PlaybackControlsOverlayElementUI
+playback class inventory ProactivePlatforms_ProactiveRecsHandlerImpl.ProactiveRecsHandlerQuickstartPivotPlayerImpl
+playback class inventory ProactivePlatforms_IntentsDonationProviderImpl.IntentsDonationProviderDonationReplayerImpl
+playback class inventory PodcastUIPlatform_PodcastEpisodeRowImpl.PodcastEpisodeRowCellPlaybackParametersImplementation
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedMapperImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedUIPresenterImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedLoggingImpl
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedInstrumentation
+playback class inventory PodcastPlaybackSpeed_UIImpl.PlaybackSpeedActionProviderImpl
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedImplementation
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedManagerImplementation
+playback class inventory PodcastPlaybackSpeed_PlatformImpl.PodcastPlaybackSpeedEsperantoClientImplementation
+playback class inventory PlaylistMixing_TransitionPlayerImpl.MixingTransitionPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.SmartShufflePlayerAdapter
+playback class inventory Playlist_ListEndpointPlayerImpl.SmartShuffleInteropImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.PlaylistPlatformPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.PlaybackSnapshotImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.ListEndpointPlayerImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.FactoryHelperImpl
+playback class inventory Playlist_ListEndpointPlayerImpl.ContextPlayerHandlerImpl
+playback class inventory _TtCV58SwiftEsperanto_audio_player_esperanto_swift_endpoint_proto52Spotify_PlaybackEsperanto_Proto_PlaybackInfoResponseP33_32E4E7B1BF33D30C777AAF5F046519A513_StorageClass
+playback class inventory PlaybackControl_SleepTimerImpl.TimeProviderImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.DuckHandlerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerUbiquityController
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerManagerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerLogerImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerFlagManagerImpl
+playback class inventory PlaybackControl_SleepTimerImpl.OptionsViewModelImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.OptionsPresenterImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.NudgePresenterImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.DataProviderImplementation
+playback class inventory PlaybackControl_SleepTimerImpl.SleepTimerActionsProviderImplementation
+playback class inventory PlaybackControl_KeyboardShortcutsImpl.PlaybackKeyboardShortcutPlugin
+playback class inventory _TtCC38PlaybackControl_AudioVideoSwitcherImpl28VideoAgeAssuranceMonitorImplP33_D51A6B4FBF84678B2CCB38BA8A536D867Waiters
+playback class inventory PlaybackControl_AudioVideoSwitcherImpl.VideoAgeAssuranceMonitorImpl
+playback class inventory PlayTelemetry_PlaybackOopsUBIIntegrationImpl.PlaybackUBIInteractionObserver
+playback class inventory PlayTelemetry_PlaybackOopsInstrumentationImpl.PlaybackOopsInstrumentationNoop
+playback class inventory PlayTelemetry_BetamaxPlaybackOopsWiringImpl.MultiPlayerPlaybackStartOopsObserver
+playback class inventory PlayTelemetry_BetamaxPlaybackOopsWiringImpl.MultiPlayerPlaybackStartOopsObserverFactory
+playback class inventory PersonalizedEpisodes_PlaybackControlsKodiakImpl.STSPlaybackControlsWriter
+playback class inventory PersonalizedEpisodes_ContextMenuImpl.PlaybackControlsPlugin
+playback class inventory PersonalizedEpisodes_BriefPresetPickerPageImpl.URLAudioPreviewPlayerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.UriPlayerImpl
+playback class inventory PartnerAIAssistant_PlaybackControllerImpl.SystemScheduledTimerFactory
+playback class inventory totalMatchesLogged=100 runtimeClassCount=120374
+audio-tap upstream classes betamax=0x10feb7e28 playerSource=0x10feb8328
 runtime surface class=BMPlayerSource superclass=NSObject
-runtime method BMPlayerSource initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1114a213c
-runtime method BMPlayerSource startObservingPlayerPosition return=v types=v16@0:8 imp=0x10af29f5c
-runtime method BMPlayerSource recreatePlayer return=v types=v16@0:8 imp=0x10549eb88
-runtime method BMPlayerSource playerStatusChanged return=v types=v16@0:8 imp=0x106ca6c00
-runtime method BMPlayerSource playerItem return=@ types=@16@0:8 imp=0x1114a11f4
-runtime method BMPlayerSource loadPlayerItem return=v types=v16@0:8 imp=0x1114a14d4
-runtime method BMPlayerSource currentPlayerItemChanged:object: return=v types=v32@0:8@16@24 imp=0x1114a1590
-runtime method BMPlayerSource didChangePlayerItemStatus:playerItem: return=v types=v32@0:8@16@24 imp=0x1114a1878
-runtime method BMPlayerSource didChangePlayerItemDuration:playerItem: return=v types=v32@0:8@16@24 imp=0x109efea34
-runtime method BMPlayerSource playerItemDidPlayToEndTime: return=v types=v24@0:8@16 imp=0x104b8a1f8
-runtime method BMPlayerSource playerItemFailedToPlayToEndTime:withError: return=v types=v32@0:8@16@24 imp=0x108e21104
-runtime method BMPlayerSource playerItemNewErrorLogEntry: return=v types=v24@0:8@16 imp=0x10a224c34
-runtime method BMPlayerSource playerItemNewAccessLogEntry: return=v types=v24@0:8@16 imp=0x10ad7c47c
-runtime method BMPlayerSource logAccessLogEntryForPlayerItem: return=v types=v24@0:8@16 imp=0x109fb5660
-runtime method BMPlayerSource loadSubtitlesAsynchronouslyWithPlayerItem: return=v types=v24@0:8@16 imp=0x104b07f6c
-runtime method BMPlayerSource setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x108ecdae8
-runtime method BMPlayerSource refreshAudioTrackForPlayerItem: return=v types=v24@0:8@16 imp=0x107c60244
-runtime method BMPlayerSource applyAudioFadeInWithDuration:playerItem: return=v types=v32@0:8d16@24 imp=0x107f315e8
-runtime method BMPlayerSource isAudioDisabled return=B types=B16@0:8 imp=0x10932fb20
-runtime method BMPlayerSource setAudioDisabled: return=v types=v20@0:8B16 imp=0x105073568
-runtime method BMPlayerSource setAudioRenderingState: return=v types=v24@0:8q16 imp=0x109aaa0bc
-runtime method BMPlayerSource enableAudioTap: return=v types=v20@0:8B16 imp=0x1114a0ab4
-runtime method BMPlayerSource setupAudioFadeInForPlayerItem: return=v types=v24@0:8@16 imp=0x10553b840
-runtime method BMPlayerSource updateAudioTapForPlayerItem: return=v types=v24@0:8@16 imp=0x1114a0cfc
-runtime method BMPlayerSource setMaxResolutionForPlayerItem: return=v types=v24@0:8@16 imp=0x10b05e3d8
-runtime method BMPlayerSource setSpatialAudioForPlayerItem: return=v types=v24@0:8@16 imp=0x1077f1d20
-runtime method BMPlayerSource setBufferDurationForPlayerItem: return=v types=v24@0:8@16 imp=0x106a81cfc
-runtime method BMPlayerSource setItemContainer: return=v types=v24@0:8@16 imp=0x10a85fde4
-runtime method BMPlayerSource shouldEnableAudioTap return=B types=B16@0:8 imp=0x1114a0c34
-runtime method BMPlayerSource setShouldEnableAudioTap: return=v types=v20@0:8B16 imp=0x1114a0b74
-runtime method BMPlayerSource playerConfiguration return=@ types=@16@0:8 imp=0x10876db54
-runtime method BMPlayerSource setPlayerConfiguration: return=v types=v24@0:8@16 imp=0x109658f04
-runtime method BMPlayerSource audioTapFactory return=@ types=@16@0:8 imp=0x107e65254
-runtime method BMPlayerSource setAudioTapFactory: return=v types=v24@0:8@16 imp=0x105f0d6c8
-runtime method BMPlayerSource player return=@ types=@16@0:8 imp=0x1114a1d54
-runtime method BMPlayerSource setPlayer: return=v types=v24@0:8@16 imp=0x103a436fc
-runtime method BMPlayerSource audioRenderingState return=q types=q16@0:8 imp=0x107949720
-runtime method BMPlayerSource preferredAudioLanguage return=@ types=@16@0:8 imp=0x1048689c0
-runtime method BMPlayerSource itemContainerFactory return=@ types=@16@0:8 imp=0x1059a8178
-runtime method BMPlayerSource setItemContainerFactory: return=v types=v24@0:8@16 imp=0x103af63dc
-runtime method BMPlayerSource playerItemObservableFactory return=@ types=@16@0:8 imp=0x108447de8
-runtime method BMPlayerSource setPlayerItemObservableFactory: return=v types=v24@0:8@16 imp=0x107927388
-runtime method BMPlayerSource itemContainer return=@ types=@16@0:8 imp=0x1114a1b60
-runtime method BMPlayerSource audioTap return=@ types=@16@0:8 imp=0x108374af0
-runtime method BMPlayerSource setAudioTap: return=v types=v24@0:8@16 imp=0x108128954
-runtime method BMPlayerSource playerPositionQueue return=@ types=@16@0:8 imp=0x108b722c8
-runtime method BMPlayerSource setPlayerPositionQueue: return=v types=v24@0:8@16 imp=0x10419fed4
-runtime method BMPlayerSource playerItemObservable return=@ types=@16@0:8 imp=0x10a1bedb8
-runtime method BMPlayerSource setPlayerItemObservable: return=v types=v24@0:8@16 imp=0x10319b618
-runtime method BMPlayerSource playerTrackSelectorFactory return=@ types=@16@0:8 imp=0x10745cac4
-runtime method BMPlayerSource setPlayerTrackSelectorFactory: return=v types=v24@0:8@16 imp=0x10b16fe7c
-runtime method BMPlayerSource playerTrackSelector return=@ types=@16@0:8 imp=0x107c8e1ec
-runtime method BMPlayerSource setPlayerTrackSelector: return=v types=v24@0:8@16 imp=0x10406a2b0
-runtime method BMPlayerSource audioFadeInDuration return=d types=d16@0:8 imp=0x10a4820e4
-runtime method BMPlayerSource setAudioFadeInDuration: return=v types=v24@0:8d16 imp=0x106049138
-runtime method BMPlayerSource didApplyFadeInForCurrentItem return=B types=B16@0:8 imp=0x10a57ce38
-runtime method BMPlayerSource setDidApplyFadeInForCurrentItem: return=v types=v20@0:8B16 imp=0x106caac7c
-runtime method BMPlayerSource playerPositionObserverCancellationToken return=@ types=@16@0:8 imp=0x103d09da0
-runtime method BMPlayerSource setPlayerPositionObserverCancellationToken: return=v types=v24@0:8@16 imp=0x106417a48
-runtime method BMPlayerSource itemWaitingForAudioTap return=@ types=@16@0:8 imp=0x10327fd48
-runtime method BMPlayerSource setItemWaitingForAudioTap: return=v types=v24@0:8@16 imp=0x1114a1030
+runtime method BMPlayerSource initWithPlayerConfiguration:itemContainerFactory:avFactory:kvoControllerFactory:playerItemObservableFactory:playerTrackSelectorFactory:metadataTypesProvider:audioTapFactory:notificationCenter: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x11119bd4c
+runtime method BMPlayerSource startObservingPlayerPosition return=v types=v16@0:8 imp=0x10ac19f5c
+runtime method BMPlayerSource recreatePlayer return=v types=v16@0:8 imp=0x10518eb88
+runtime method BMPlayerSource playerStatusChanged return=v types=v16@0:8 imp=0x106996c00
+runtime method BMPlayerSource playerItem return=@ types=@16@0:8 imp=0x11119ae04
+runtime method BMPlayerSource loadPlayerItem return=v types=v16@0:8 imp=0x11119b0e4
+runtime method BMPlayerSource currentPlayerItemChanged:object: return=v types=v32@0:8@16@24 imp=0x11119b1a0
+runtime method BMPlayerSource didChangePlayerItemStatus:playerItem: return=v types=v32@0:8@16@24 imp=0x11119b488
+runtime method BMPlayerSource didChangePlayerItemDuration:playerItem: return=v types=v32@0:8@16@24 imp=0x109beea34
+runtime method BMPlayerSource playerItemDidPlayToEndTime: return=v types=v24@0:8@16 imp=0x10487a1f8
+runtime method BMPlayerSource playerItemFailedToPlayToEndTime:withError: return=v types=v32@0:8@16@24 imp=0x108b11104
+runtime method BMPlayerSource playerItemNewErrorLogEntry: return=v types=v24@0:8@16 imp=0x109f14c34
+runtime method BMPlayerSource playerItemNewAccessLogEntry: return=v types=v24@0:8@16 imp=0x10aa6c47c
+runtime method BMPlayerSource logAccessLogEntryForPlayerItem: return=v types=v24@0:8@16 imp=0x109ca5660
+runtime method BMPlayerSource loadSubtitlesAsynchronouslyWithPlayerItem: return=v types=v24@0:8@16 imp=0x1047f7f6c
+runtime method BMPlayerSource setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x108bbdae8
+runtime method BMPlayerSource refreshAudioTrackForPlayerItem: return=v types=v24@0:8@16 imp=0x107950244
+runtime method BMPlayerSource applyAudioFadeInWithDuration:playerItem: return=v types=v32@0:8d16@24 imp=0x107c215e8
+runtime method BMPlayerSource isAudioDisabled return=B types=B16@0:8 imp=0x10901fb20
+runtime method BMPlayerSource setAudioDisabled: return=v types=v20@0:8B16 imp=0x104d63568
+runtime method BMPlayerSource setAudioRenderingState: return=v types=v24@0:8q16 imp=0x10979a0bc
+runtime method BMPlayerSource enableAudioTap: return=v types=v20@0:8B16 imp=0x11119a6c4
+runtime method BMPlayerSource setupAudioFadeInForPlayerItem: return=v types=v24@0:8@16 imp=0x10522b840
+runtime method BMPlayerSource updateAudioTapForPlayerItem: return=v types=v24@0:8@16 imp=0x11119a90c
+runtime method BMPlayerSource setMaxResolutionForPlayerItem: return=v types=v24@0:8@16 imp=0x10ad4e3d8
+runtime method BMPlayerSource setSpatialAudioForPlayerItem: return=v types=v24@0:8@16 imp=0x1074e1d20
+runtime method BMPlayerSource setBufferDurationForPlayerItem: return=v types=v24@0:8@16 imp=0x106771cfc
+runtime method BMPlayerSource setItemContainer: return=v types=v24@0:8@16 imp=0x10a54fde4
+runtime method BMPlayerSource shouldEnableAudioTap return=B types=B16@0:8 imp=0x11119a844
+runtime method BMPlayerSource setShouldEnableAudioTap: return=v types=v20@0:8B16 imp=0x11119a784
+runtime method BMPlayerSource playerConfiguration return=@ types=@16@0:8 imp=0x10845db54
+runtime method BMPlayerSource setPlayerConfiguration: return=v types=v24@0:8@16 imp=0x109348f04
+runtime method BMPlayerSource audioTapFactory return=@ types=@16@0:8 imp=0x107b55254
+runtime method BMPlayerSource setAudioTapFactory: return=v types=v24@0:8@16 imp=0x105bfd6c8
+runtime method BMPlayerSource player return=@ types=@16@0:8 imp=0x11119b964
+runtime method BMPlayerSource setPlayer: return=v types=v24@0:8@16 imp=0x1037336fc
+runtime method BMPlayerSource audioRenderingState return=q types=q16@0:8 imp=0x107639720
+runtime method BMPlayerSource preferredAudioLanguage return=@ types=@16@0:8 imp=0x1045589c0
+runtime method BMPlayerSource itemContainerFactory return=@ types=@16@0:8 imp=0x105698178
+runtime method BMPlayerSource setItemContainerFactory: return=v types=v24@0:8@16 imp=0x1037e63dc
+runtime method BMPlayerSource playerItemObservableFactory return=@ types=@16@0:8 imp=0x108137de8
+runtime method BMPlayerSource setPlayerItemObservableFactory: return=v types=v24@0:8@16 imp=0x107617388
+runtime method BMPlayerSource itemContainer return=@ types=@16@0:8 imp=0x11119b770
+runtime method BMPlayerSource audioTap return=@ types=@16@0:8 imp=0x108064af0
+runtime method BMPlayerSource setAudioTap: return=v types=v24@0:8@16 imp=0x107e18954
+runtime method BMPlayerSource playerPositionQueue return=@ types=@16@0:8 imp=0x1088622c8
+runtime method BMPlayerSource setPlayerPositionQueue: return=v types=v24@0:8@16 imp=0x103e8fed4
+runtime method BMPlayerSource playerItemObservable return=@ types=@16@0:8 imp=0x109eaedb8
+runtime method BMPlayerSource setPlayerItemObservable: return=v types=v24@0:8@16 imp=0x102e8b618
+runtime method BMPlayerSource playerTrackSelectorFactory return=@ types=@16@0:8 imp=0x10714cac4
+runtime method BMPlayerSource setPlayerTrackSelectorFactory: return=v types=v24@0:8@16 imp=0x10ae5fe7c
+runtime method BMPlayerSource playerTrackSelector return=@ types=@16@0:8 imp=0x10797e1ec
+runtime method BMPlayerSource setPlayerTrackSelector: return=v types=v24@0:8@16 imp=0x103d5a2b0
+runtime method BMPlayerSource audioFadeInDuration return=d types=d16@0:8 imp=0x10a1720e4
+runtime method BMPlayerSource setAudioFadeInDuration: return=v types=v24@0:8d16 imp=0x105d39138
+runtime method BMPlayerSource didApplyFadeInForCurrentItem return=B types=B16@0:8 imp=0x10a26ce38
+runtime method BMPlayerSource setDidApplyFadeInForCurrentItem: return=v types=v20@0:8B16 imp=0x10699ac7c
+runtime method BMPlayerSource playerPositionObserverCancellationToken return=@ types=@16@0:8 imp=0x1039f9da0
+runtime method BMPlayerSource setPlayerPositionObserverCancellationToken: return=v types=v24@0:8@16 imp=0x106107a48
+runtime method BMPlayerSource itemWaitingForAudioTap return=@ types=@16@0:8 imp=0x102f6fd48
+runtime method BMPlayerSource setItemWaitingForAudioTap: return=v types=v24@0:8@16 imp=0x11119ac40
 runtime property BMPlayerSource itemContainerFactory attrs=T@"BMPlayerSourceItemContainerFactory",&,N,V_itemContainerFactory
 runtime property BMPlayerSource playerConfiguration attrs=T@"<BMPlayerConfiguration>",&,N,V_playerConfiguration
 runtime property BMPlayerSource playerItemObservableFactory attrs=T@"BMPlayerItemNotificationObservableFactory",&,N,V_playerItemObservableFactory
@@ -273,21 +480,21 @@ runtime ivar BMPlayerSource _audioFadeInDuration type=d offset=232
 runtime ivar BMPlayerSource _playerPositionObserverCancellationToken type=@ offset=240
 runtime ivar BMPlayerSource _itemWaitingForAudioTap type=@"AVPlayerItem" offset=248
 runtime surface class=BMBetamaxPlayerImpl superclass=NSObject
-runtime method BMBetamaxPlayerImpl initWithPlaybackSessionFactory:playerSource:surfaceManager:playbackIdentityFactory:applicationStateObservable:audioSessionObservable:displayViewProvider:audioTapDelegate:seekPanelFactory: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1069df70c
-runtime method BMBetamaxPlayerImpl setIsAudioDisabled: return=v types=v20@0:8B16 imp=0x10af6c50c
-runtime method BMBetamaxPlayerImpl isAudioDisabled return=B types=B16@0:8 imp=0x1065f0f38
-runtime method BMBetamaxPlayerImpl setAudioRenderingState: return=v types=v24@0:8q16 imp=0x108335f6c
-runtime method BMBetamaxPlayerImpl audioRenderingState return=q types=q16@0:8 imp=0x1086225d8
-runtime method BMBetamaxPlayerImpl enableAudioTap: return=v types=v20@0:8B16 imp=0x1114a09f4
-runtime method BMBetamaxPlayerImpl setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x1047a9e40
-runtime method BMBetamaxPlayerImpl preferredAudioLanguage return=@ types=@16@0:8 imp=0x108ae5e48
-runtime method BMBetamaxPlayerImpl audioSessionInterruptionBegan return=v types=v16@0:8 imp=0x1042b7bd4
-runtime method BMBetamaxPlayerImpl audioSessionInterruptionEnded return=v types=v16@0:8 imp=0x10b0e7f24
-runtime method BMBetamaxPlayerImpl playerSource return=@ types=@16@0:8 imp=0x1114a1f48
-runtime method BMBetamaxPlayerImpl setPlayerSource: return=v types=v24@0:8@16 imp=0x1114a2570
-runtime method BMBetamaxPlayerImpl setApplicationStateObservable: return=v types=v24@0:8@16 imp=0x10a4ee314
-runtime method BMBetamaxPlayerImpl audioSessionObservable return=@ types=@16@0:8 imp=0x10b2f8980
-runtime method BMBetamaxPlayerImpl setAudioSessionObservable: return=v types=v24@0:8@16 imp=0x1038958bc
+runtime method BMBetamaxPlayerImpl initWithPlaybackSessionFactory:playerSource:surfaceManager:playbackIdentityFactory:applicationStateObservable:audioSessionObservable:displayViewProvider:audioTapDelegate:seekPanelFactory: return=@ types=@88@0:8@16@24@32@40@48@56@64@72@80 imp=0x1066cf70c
+runtime method BMBetamaxPlayerImpl setIsAudioDisabled: return=v types=v20@0:8B16 imp=0x10ac5c50c
+runtime method BMBetamaxPlayerImpl isAudioDisabled return=B types=B16@0:8 imp=0x1062e0f38
+runtime method BMBetamaxPlayerImpl setAudioRenderingState: return=v types=v24@0:8q16 imp=0x108025f6c
+runtime method BMBetamaxPlayerImpl audioRenderingState return=q types=q16@0:8 imp=0x1083125d8
+runtime method BMBetamaxPlayerImpl enableAudioTap: return=v types=v20@0:8B16 imp=0x11119a604
+runtime method BMBetamaxPlayerImpl setPreferredAudioLanguage: return=v types=v24@0:8@16 imp=0x104499e40
+runtime method BMBetamaxPlayerImpl preferredAudioLanguage return=@ types=@16@0:8 imp=0x1087d5e48
+runtime method BMBetamaxPlayerImpl audioSessionInterruptionBegan return=v types=v16@0:8 imp=0x103fa7bd4
+runtime method BMBetamaxPlayerImpl audioSessionInterruptionEnded return=v types=v16@0:8 imp=0x10add7f24
+runtime method BMBetamaxPlayerImpl playerSource return=@ types=@16@0:8 imp=0x11119bb58
+runtime method BMBetamaxPlayerImpl setPlayerSource: return=v types=v24@0:8@16 imp=0x11119c180
+runtime method BMBetamaxPlayerImpl setApplicationStateObservable: return=v types=v24@0:8@16 imp=0x10a1de314
+runtime method BMBetamaxPlayerImpl audioSessionObservable return=@ types=@16@0:8 imp=0x10afe8980
+runtime method BMBetamaxPlayerImpl setAudioSessionObservable: return=v types=v24@0:8@16 imp=0x1035858bc
 runtime property BMBetamaxPlayerImpl playerSource attrs=T@"BMPlayerSource",&,N,V_playerSource
 runtime property BMBetamaxPlayerImpl audioSessionObservable attrs=T@"<BMAudioSessionInterruptionObservable>",&,N,V_audioSessionObservable
 runtime property BMBetamaxPlayerImpl isAudioDisabled attrs=TB,N
@@ -296,19 +503,19 @@ runtime property BMBetamaxPlayerImpl preferredAudioLanguage attrs=T@"NSString",C
 runtime ivar BMBetamaxPlayerImpl _playerSource type=@"BMPlayerSource" offset=24
 runtime ivar BMBetamaxPlayerImpl _audioSessionObservable type=@"<BMAudioSessionInterruptionObservable>" offset=56
 --- snapshot: 3 seconds after launch ---
-bundle=com.s.z version=9.1.90 build=919002269
-symbol SGAutoMixSupportedVersion: FOUND 0x11217b1ac
-symbol SGAutoMixEnabled: FOUND 0x11217b204
-symbol SGAutoMixUsesBeatMatching: FOUND 0x11217b214
-symbol SGAutoMixBlendSeconds: FOUND 0x11217b23c
-symbol SGAutoMixPlayerAvailable: FOUND 0x11217c29c
-symbol SGAutoMixApplyCurrentPlayback: FOUND 0x11217c340
-symbol SGAutoMixPlayerStateChanged: FOUND 0x11217d1a8
-symbol SGAutoMixSettingsChanged: FOUND 0x11217d544
-symbol SGAutoMixStatus: FOUND 0x11217d590
-symbol SGAutoMixLastTransition: FOUND 0x11217d5b8
-symbol SGAutoMixHasTransition: FOUND 0x11217b564
-symbol SGAutoMixConfiguration: FOUND 0x11217ba2c
+bundle=com.s.zx version=9.1.90 build=919002269
+symbol SGAutoMixSupportedVersion: FOUND 0x111e68edc
+symbol SGAutoMixEnabled: FOUND 0x111e68f34
+symbol SGAutoMixUsesBeatMatching: FOUND 0x111e68f54
+symbol SGAutoMixBlendSeconds: FOUND 0x111e68f7c
+symbol SGAutoMixPlayerAvailable: FOUND 0x111e6a1c4
+symbol SGAutoMixApplyCurrentPlayback: FOUND 0x111e6a290
+symbol SGAutoMixPlayerStateChanged: FOUND 0x111e6b528
+symbol SGAutoMixSettingsChanged: FOUND 0x111e6b97c
+symbol SGAutoMixStatus: FOUND 0x111e6b9c8
+symbol SGAutoMixLastTransition: FOUND 0x111e6b9f0
+symbol SGAutoMixHasTransition: FOUND 0x111e694d4
+symbol SGAutoMixConfiguration: FOUND 0x111e69954
 defaults[spotifyglass.automix]=<unset>
 defaults[spotifyglass.automix.savedPreferences]=<unset>
 defaults[spotifyglass.automix.style]=<unset>
@@ -318,24 +525,30 @@ defaults[audioCrossfade]=<unset>
 defaults[audioCrossfadeTime]=<unset>
 audioSession category=AVAudioSessionCategorySoloAmbient mode=AVAudioSessionModeDefault sampleRate=48000.0 outputLatency=0.0154
 audioOutput=Speaker type=Speaker
-notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112d36140> userInfo={
+notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112a21930> userInfo={
 }
-notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112d36140> userInfo={
+notification=UIApplicationDidBecomeActiveNotification object=<MusicApp_ContainerWiring.SpotifyUIApplication: 0x112a21930> userInfo={
 }
+AudioUnitSetProperty unit=0x14ffdb480 property=23 (kAudioUnitProperty_SetRenderCallback) scope=1 element=0 size=16 callback=0x109713080 refCon=0x150b8cc00 phase=NORMAL
+AVPlayer event=setRate count=1 player=0x15a2d0240 item=<nil>
+AVPlayer event=play count=2 player=0x15a2d0240 item=<nil>
+AVPlayer event=setRate count=3 player=0x15a2d0240 item=<nil>
+AVPlayer event=setRate count=4 player=0x15a2d0240 item=<nil>
+AVPlayer event=setRate count=5 player=0x15a2d0240 item=AVPlayerItem status=0 duration=6.709
 --- snapshot: 30 seconds after launch ---
-bundle=com.s.z version=9.1.90 build=919002269
-symbol SGAutoMixSupportedVersion: FOUND 0x11217b1ac
-symbol SGAutoMixEnabled: FOUND 0x11217b204
-symbol SGAutoMixUsesBeatMatching: FOUND 0x11217b214
-symbol SGAutoMixBlendSeconds: FOUND 0x11217b23c
-symbol SGAutoMixPlayerAvailable: FOUND 0x11217c29c
-symbol SGAutoMixApplyCurrentPlayback: FOUND 0x11217c340
-symbol SGAutoMixPlayerStateChanged: FOUND 0x11217d1a8
-symbol SGAutoMixSettingsChanged: FOUND 0x11217d544
-symbol SGAutoMixStatus: FOUND 0x11217d590
-symbol SGAutoMixLastTransition: FOUND 0x11217d5b8
-symbol SGAutoMixHasTransition: FOUND 0x11217b564
-symbol SGAutoMixConfiguration: FOUND 0x11217ba2c
+bundle=com.s.zx version=9.1.90 build=919002269
+symbol SGAutoMixSupportedVersion: FOUND 0x111e68edc
+symbol SGAutoMixEnabled: FOUND 0x111e68f34
+symbol SGAutoMixUsesBeatMatching: FOUND 0x111e68f54
+symbol SGAutoMixBlendSeconds: FOUND 0x111e68f7c
+symbol SGAutoMixPlayerAvailable: FOUND 0x111e6a1c4
+symbol SGAutoMixApplyCurrentPlayback: FOUND 0x111e6a290
+symbol SGAutoMixPlayerStateChanged: FOUND 0x111e6b528
+symbol SGAutoMixSettingsChanged: FOUND 0x111e6b97c
+symbol SGAutoMixStatus: FOUND 0x111e6b9c8
+symbol SGAutoMixLastTransition: FOUND 0x111e6b9f0
+symbol SGAutoMixHasTransition: FOUND 0x111e694d4
+symbol SGAutoMixConfiguration: FOUND 0x111e69954
 defaults[spotifyglass.automix]=<unset>
 defaults[spotifyglass.automix.savedPreferences]=<unset>
 defaults[spotifyglass.automix.style]=<unset>
@@ -345,3 +558,963 @@ defaults[audioCrossfade]=<unset>
 defaults[audioCrossfadeTime]=<unset>
 audioSession category=AVAudioSessionCategoryPlayback mode=AVAudioSessionModeDefault sampleRate=48000.0 outputLatency=0.0154
 audioOutput=Speaker type=Speaker
+AVPlayer event=setRate count=6 player=0x15a2d0240 item=AVPlayerItem status=1 duration=6.709
+BMAudioTapFactory init called factory=0x15e5af5a0 delegate=0x0 appState=0x15e530600
+BMAudioTapFactory init returned self=0x15e5af5a0 result=0x15e5af5a0
+BMPlayerSource init entered self=0x151db3700 config=0x15e530400 containerFactory=0x15e530340 avFactory=0x15e563900 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e5af560 metadataProvider=0x15e563770 audioTapFactory=0x15e5af5a0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151db3700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource init returned self=0x151db3700 result=0x151db3700 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x158d74690 value=0x151db3700 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db3700 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151db3700 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x158d74690 value=0x151db3700 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db3700 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=7 player=0x15e5626a0 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMPlayerSource player getter self=0x151db3700 value=0x15e5626a0 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x158d74690 value=0x151db3700 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x158d74690 value=0x151db3700 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x148808d20 delegate=0x0 appState=0x15e530fc0
+BMAudioTapFactory init returned self=0x148808d20 result=0x148808d20
+BMPlayerSource init entered self=0x151db0c80 config=0x15e530cc0 containerFactory=0x15e531080 avFactory=0x15e563cb0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x14880b460 metadataProvider=0x15e563ce0 audioTapFactory=0x148808d20 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151db0c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db0c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db0c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource init returned self=0x151db0c80 result=0x151db0c80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x153b1de30 value=0x151db0c80 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db0c80 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151db0c80 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x153b1de30 value=0x151db0c80 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db0c80 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=8 player=0x15e563d20 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMPlayerSource player getter self=0x151db0c80 value=0x15e563d20 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x153b1de30 value=0x151db0c80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x153b1de30 value=0x151db0c80 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x155860d80 delegate=0x0 appState=0x15e5320c0
+BMAudioTapFactory init returned self=0x155860d80 result=0x155860d80
+BMPlayerSource init entered self=0x151db3d40 config=0x15e532040 containerFactory=0x15e532100 avFactory=0x14eb5bae0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x155863840 metadataProvider=0x14c452cc0 audioTapFactory=0x155860d80 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151db3d40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3d40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3d40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource init returned self=0x151db3d40 result=0x151db3d40 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x153b1d260 value=0x151db3d40 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db3d40 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151db3d40 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x153b1d260 value=0x151db3d40 class=BMPlayerSource
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151db3d40 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=9 player=0x150c00c00 item=<nil>
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMPlayerSource player getter self=0x151db3d40 value=0x150c00c00 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x153b1d260 value=0x151db3d40 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x153b1d260 value=0x151db3d40 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+BMBetamaxPlayerImpl playerSource getter self=0x153b1de30 value=0x151db0c80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x158d74690 value=0x151db3700 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d6dc0 delegate=0x0 appState=0x148ca0940
+BMAudioTapFactory init returned self=0x15e6d6dc0 result=0x15e6d6dc0
+BMPlayerSource init entered self=0x15a35b200 config=0x148ca29c0 containerFactory=0x148ca19c0 avFactory=0x15e563ef0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d6b60 metadataProvider=0x15e563e90 audioTapFactory=0x15e6d6dc0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x15a35b200 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b200 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b200 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource init returned self=0x15a35b200 result=0x15a35b200 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c620 value=0x15a35b200 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a35b200 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x15a35b200 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c620 value=0x15a35b200 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a35b200 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=10 player=0x15e562770 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b200 value=0x15e562770 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c620 value=0x15a35b200 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c620 value=0x15a35b200 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d6b00 delegate=0x0 appState=0x158c62c00
+BMAudioTapFactory init returned self=0x15e6d6b00 result=0x15e6d6b00
+BMPlayerSource init entered self=0x15a35b840 config=0x151d05440 containerFactory=0x158c62a40 avFactory=0x14c450cc0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d5da0 metadataProvider=0x14c450da0 audioTapFactory=0x15e6d6b00 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x15a35b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource init returned self=0x15a35b840 result=0x15a35b840 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d730 value=0x15a35b840 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a35b840 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x15a35b840 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d730 value=0x15a35b840 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a35b840 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=11 player=0x14c451380 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMPlayerSource player getter self=0x15a35b840 value=0x14c451380 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d730 value=0x15a35b840 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d730 value=0x15a35b840 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e775fc0 delegate=0x0 appState=0x1573d3480
+BMAudioTapFactory init returned self=0x15e775fc0 result=0x15e775fc0
+BMPlayerSource init entered self=0x151d8d400 config=0x1573d3240 containerFactory=0x1573d3140 avFactory=0x14c450710 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e775f00 metadataProvider=0x14c450c60 audioTapFactory=0x15e775fc0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151d8d400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151d8d400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151d8d400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource init returned self=0x151d8d400 result=0x151d8d400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x151d8d400 class=BMPlayerSource
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151d8d400 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151d8d400 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x151d8d400 class=BMPlayerSource
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151d8d400 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=12 player=0x14c450920 item=<nil>
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMPlayerSource player getter self=0x151d8d400 value=0x14c450920 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x151d8d400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x151d8d400 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+BMAudioTapFactory init called factory=0x15e6d55e0 delegate=0x0 appState=0x15a29de40
+BMAudioTapFactory init returned self=0x15e6d55e0 result=0x15e6d55e0
+BMPlayerSource init entered self=0x14c42a300 config=0x15a29f740 containerFactory=0x15a29f580 avFactory=0x15e5632d0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d5220 metadataProvider=0x15e562940 audioTapFactory=0x15e6d55e0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42a300 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a300 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a300 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource init returned self=0x14c42a300 result=0x14c42a300 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x14c42a300 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42a300 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42a300 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x14c42a300 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42a300 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=13 player=0x15e562970 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a300 value=0x15e562970 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x14c42a300 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x14c42a300 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x11b9fc360 delegate=0x0 appState=0x15a29da80
+BMAudioTapFactory init returned self=0x11b9fc360 result=0x11b9fc360
+BMPlayerSource init entered self=0x14c42a1c0 config=0x15a29fd80 containerFactory=0x15a29db80 avFactory=0x15e563b60 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x11b9ff9c0 metadataProvider=0x15e5631b0 audioTapFactory=0x11b9fc360 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42a1c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a1c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a1c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource init returned self=0x14c42a1c0 result=0x14c42a1c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32cfc0 value=0x14c42a1c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42a1c0 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42a1c0 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32cfc0 value=0x14c42a1c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42a1c0 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=14 player=0x15e563b20 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMPlayerSource player getter self=0x14c42a1c0 value=0x15e563b20 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a32cfc0 value=0x14c42a1c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32cfc0 value=0x14c42a1c0 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e777b00 delegate=0x0 appState=0x15a29d980
+BMAudioTapFactory init returned self=0x15e777b00 result=0x15e777b00
+BMPlayerSource init entered self=0x14c42b840 config=0x15a29d240 containerFactory=0x15a29e4c0 avFactory=0x15e563f70 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e777260 metadataProvider=0x15e563da0 audioTapFactory=0x15e777b00 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b840 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource init returned self=0x14c42b840 result=0x14c42b840 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d340 value=0x14c42b840 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42b840 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42b840 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d340 value=0x14c42b840 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42b840 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=15 player=0x15e563930 item=<nil>
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b840 value=0x15e563930 class=AVPlayer
+AUDIO PHASE: track-skip window started (15 seconds)
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d340 value=0x14c42b840 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d340 value=0x14c42b840 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d7100 delegate=0x0 appState=0x155b91e80
+BMAudioTapFactory init returned self=0x15e6d7100 result=0x15e6d7100
+BMPlayerSource init entered self=0x15a33ad00 config=0x155b91d40 containerFactory=0x155b92400 avFactory=0x14c451210 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d5f60 metadataProvider=0x14c450e40 audioTapFactory=0x15e6d7100 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x15a33ad00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a33ad00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a33ad00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource init returned self=0x15a33ad00 result=0x15a33ad00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b2c0 value=0x15a33ad00 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a33ad00 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x15a33ad00 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b2c0 value=0x15a33ad00 class=BMPlayerSource
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x15a33ad00 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=16 player=0x14c4515b0 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMPlayerSource player getter self=0x15a33ad00 value=0x14c4515b0 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b2c0 value=0x15a33ad00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b2c0 value=0x15a33ad00 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d7840 delegate=0x0 appState=0x155b90e40
+BMAudioTapFactory init returned self=0x15e6d7840 result=0x15e6d7840
+BMPlayerSource init entered self=0x151056d00 config=0x155b912c0 containerFactory=0x155b90f00 avFactory=0x150c00df0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d43e0 metadataProvider=0x150c03c20 audioTapFactory=0x15e6d7840 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151056d00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056d00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056d00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource init returned self=0x151056d00 result=0x151056d00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b3a0 value=0x151056d00 class=BMPlayerSource
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151056d00 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151056d00 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b3a0 value=0x151056d00 class=BMPlayerSource
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151056d00 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=17 player=0x15e562c70 item=<nil>
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMPlayerSource player getter self=0x151056d00 value=0x15e562c70 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b3a0 value=0x151056d00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b3a0 value=0x151056d00 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e776d40 delegate=0x0 appState=0x15a1af100
+AUDIO PHASE: track-skip window started (15 seconds)
+BMAudioTapFactory init returned self=0x15e776d40 result=0x15e776d40
+BMPlayerSource init entered self=0x151dc26c0 config=0x15a1ad5c0 containerFactory=0x15a1ad180 avFactory=0x15e563a30 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e776120 metadataProvider=0x15e563bd0 audioTapFactory=0x15e776d40 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource init returned self=0x151dc26c0 result=0x151dc26c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24af40 value=0x151dc26c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151dc26c0 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a24af40 value=0x151dc26c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc26c0 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=18 player=0x15e563630 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x15e563630 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a24af40 value=0x151dc26c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24af40 value=0x151dc26c0 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e5ade00 delegate=0x0 appState=0x158d00180
+BMAudioTapFactory init returned self=0x15e5ade00 result=0x15e5ade00
+BMPlayerSource init entered self=0x151056940 config=0x158d02980 containerFactory=0x158d02f40 avFactory=0x15e562d20 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e5af1a0 metadataProvider=0x15e563da0 audioTapFactory=0x15e5ade00 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151056940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource init returned self=0x151056940 result=0x151056940 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x151056940 class=BMPlayerSource
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151056940 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151056940 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x151056940 class=BMPlayerSource
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151056940 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=19 player=0x15e562fb0 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMPlayerSource player getter self=0x151056940 value=0x15e562fb0 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x151056940 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32ccb0 value=0x151056940 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d6de0 delegate=0x0 appState=0x158d00080
+BMAudioTapFactory init returned self=0x15e6d6de0 result=0x15e6d6de0
+BMPlayerSource init entered self=0x151055400 config=0x158d00200 containerFactory=0x158d017c0 avFactory=0x14c450e70 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d7660 metadataProvider=0x14c451780 audioTapFactory=0x15e6d6de0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151055400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151055400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151055400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource init returned self=0x151055400 result=0x151055400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d030 value=0x151055400 class=BMPlayerSource
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151055400 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151055400 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d030 value=0x151055400 class=BMPlayerSource
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151055400 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=20 player=0x14c451240 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMPlayerSource player getter self=0x151055400 value=0x14c451240 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d030 value=0x151055400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d030 value=0x151055400 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d79c0 delegate=0x0 appState=0x158d003c0
+BMAudioTapFactory init returned self=0x15e6d79c0 result=0x15e6d79c0
+BMPlayerSource init entered self=0x151dc3ac0 config=0x158d00600 containerFactory=0x158d01e00 avFactory=0x14c450c00 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d7dc0 metadataProvider=0x14c450f90 audioTapFactory=0x15e6d79c0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151dc3ac0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3ac0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3ac0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource init returned self=0x151dc3ac0 result=0x151dc3ac0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d3b0 value=0x151dc3ac0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc3ac0 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151dc3ac0 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d3b0 value=0x151dc3ac0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc3ac0 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=21 player=0x14c450fc0 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3ac0 value=0x14c450fc0 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d3b0 value=0x151dc3ac0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a32d3b0 value=0x151dc3ac0 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e7758e0 delegate=0x0 appState=0x158d01600
+BMAudioTapFactory init returned self=0x15e7758e0 result=0x15e7758e0
+BMPlayerSource init entered self=0x14c42bd40 config=0x158d01640 containerFactory=0x158d01400 avFactory=0x14c450ef0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e777980 metadataProvider=0x14c451320 audioTapFactory=0x15e7758e0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42bd40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42bd40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42bd40 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource init returned self=0x14c42bd40 result=0x14c42bd40 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d880 value=0x14c42bd40 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42bd40 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42bd40 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d880 value=0x14c42bd40 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42bd40 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=22 player=0x14c450e80 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMPlayerSource player getter self=0x14c42bd40 value=0x14c450e80 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d880 value=0x14c42bd40 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28d880 value=0x14c42bd40 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d4640 delegate=0x0 appState=0x158d02c40
+BMAudioTapFactory init returned self=0x15e6d4640 result=0x15e6d4640
+BMPlayerSource init entered self=0x14c42aa80 config=0x158d00700 containerFactory=0x158d01e00 avFactory=0x150c01250 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d4b00 metadataProvider=0x150c007e0 audioTapFactory=0x15e6d4640 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42aa80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42aa80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42aa80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource init returned self=0x14c42aa80 result=0x14c42aa80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c310 value=0x14c42aa80 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42aa80 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42aa80 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c310 value=0x14c42aa80 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42aa80 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=23 player=0x15e563710 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMPlayerSource player getter self=0x14c42aa80 value=0x15e563710 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c310 value=0x14c42aa80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a28c310 value=0x14c42aa80 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e5af600 delegate=0x0 appState=0x158d00ec0
+BMAudioTapFactory init returned self=0x15e5af600 result=0x15e5af600
+BMPlayerSource init entered self=0x14c429900 config=0x158d00a40 containerFactory=0x158d02140 avFactory=0x15e563600 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d73e0 metadataProvider=0x15e5629c0 audioTapFactory=0x15e5af600 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c429900 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c429900 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c429900 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource init returned self=0x14c429900 result=0x14c429900 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x14c429900 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c429900 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c429900 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x14c429900 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c429900 value=0x0 class=<nil>
+AVPlayer event=replaceCurrentItem count=24 player=0x15e563c90 item=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMPlayerSource player getter self=0x14c429900 value=0x15e563c90 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x14c429900 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14ffe55e0 value=0x14c429900 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x14c434da0 delegate=0x0 appState=0x158d00180
+BMAudioTapFactory init returned self=0x14c434da0 result=0x14c434da0
+BMPlayerSource init entered self=0x151dc26c0 config=0x158d01740 containerFactory=0x158d033c0 avFactory=0x15e563740 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x14c437c60 metadataProvider=0x1483413e0 audioTapFactory=0x14c434da0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource init returned self=0x151dc26c0 result=0x151dc26c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2adab0 value=0x151dc26c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc26c0 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151dc26c0 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15e2adab0 value=0x151dc26c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc26c0 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMPlayerSource player getter self=0x151dc26c0 value=0x148341380 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15e2adab0 value=0x151dc26c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2adab0 value=0x151dc26c0 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x121eced60 delegate=0x0 appState=0x158d038c0
+BMAudioTapFactory init returned self=0x121eced60 result=0x121eced60
+BMPlayerSource init entered self=0x151dc3340 config=0x158d02080 containerFactory=0x158d02540 avFactory=0x150c01200 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x121ecf1c0 metadataProvider=0x150c00da0 audioTapFactory=0x121eced60 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151dc3340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource init returned self=0x151dc3340 result=0x151dc3340 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2add50 value=0x151dc3340 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc3340 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151dc3340 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15e2add50 value=0x151dc3340 class=BMPlayerSource
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151dc3340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMPlayerSource player getter self=0x151dc3340 value=0x150c00d00 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15e2add50 value=0x151dc3340 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2add50 value=0x151dc3340 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+BMAudioTapFactory init called factory=0x15e6d7620 delegate=0x0 appState=0x158d03c00
+BMAudioTapFactory init returned self=0x15e6d7620 result=0x15e6d7620
+BMPlayerSource init entered self=0x148813340 config=0x158d01680 containerFactory=0x158d02400 avFactory=0x14c450ff0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d77e0 metadataProvider=0x14c4510a0 audioTapFactory=0x15e6d7620 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x148813340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148813340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148813340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource init returned self=0x148813340 result=0x148813340 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2ae060 value=0x148813340 class=BMPlayerSource
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x148813340 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x148813340 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15e2ae060 value=0x148813340 class=BMPlayerSource
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x148813340 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMPlayerSource player getter self=0x148813340 value=0x14c451130 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15e2ae060 value=0x148813340 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15e2ae060 value=0x148813340 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+BMAudioTapFactory init called factory=0x15e6d7220 delegate=0x0 appState=0x15e513ac0
+BMAudioTapFactory init returned self=0x15e6d7220 result=0x15e6d7220
+BMPlayerSource init entered self=0x1482b7980 config=0x155b93b40 containerFactory=0x15e511e80 avFactory=0x15e5606d0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d7fa0 metadataProvider=0x15e560660 audioTapFactory=0x15e6d7220 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x1482b7980 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b7980 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b7980 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource init returned self=0x1482b7980 result=0x1482b7980 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x157016ed0 value=0x1482b7980 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b7980 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x1482b7980 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x157016ed0 value=0x1482b7980 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b7980 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMPlayerSource player getter self=0x1482b7980 value=0x15e5601f0 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x157016ed0 value=0x1482b7980 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x157016ed0 value=0x1482b7980 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e614c60 delegate=0x0 appState=0x1511d06c0
+BMAudioTapFactory init returned self=0x15e614c60 result=0x15e614c60
+BMPlayerSource init entered self=0x1482b6940 config=0x1511d0740 containerFactory=0x1511d0b40 avFactory=0x15e5602b0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e614ae0 metadataProvider=0x15e563730 audioTapFactory=0x15e614c60 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x1482b6940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b6940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b6940 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource init returned self=0x1482b6940 result=0x1482b6940 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14fcfd570 value=0x1482b6940 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b6940 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x1482b6940 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x14fcfd570 value=0x1482b6940 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b6940 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMPlayerSource player getter self=0x1482b6940 value=0x15e561950 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x14fcfd570 value=0x1482b6940 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x14fcfd570 value=0x1482b6940 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e616da0 delegate=0x0 appState=0x1511d1440
+BMAudioTapFactory init returned self=0x15e616da0 result=0x15e616da0
+BMPlayerSource init entered self=0x14c17c3c0 config=0x1511d0940 containerFactory=0x1511d0f40 avFactory=0x1552c7e20 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6162e0 metadataProvider=0x1552c50d0 audioTapFactory=0x15e616da0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c17c3c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c17c3c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c17c3c0 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource init returned self=0x14c17c3c0 result=0x14c17c3c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15f603800 value=0x14c17c3c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c17c3c0 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c17c3c0 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15f603800 value=0x14c17c3c0 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c17c3c0 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMPlayerSource player getter self=0x14c17c3c0 value=0x1552c5240 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15f603800 value=0x14c17c3c0 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15f603800 value=0x14c17c3c0 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x14d49f4e0 delegate=0x0 appState=0x150878900
+BMAudioTapFactory init returned self=0x14d49f4e0 result=0x14d49f4e0
+BMPlayerSource init entered self=0x14c42b480 config=0x150878980 containerFactory=0x150878240 avFactory=0x150c036c0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x14d49e380 metadataProvider=0x150c03350 audioTapFactory=0x14d49f4e0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x14c42b480 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b480 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b480 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource init returned self=0x14c42b480 result=0x14c42b480 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b950 value=0x14c42b480 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42b480 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x14c42b480 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b950 value=0x14c42b480 class=BMPlayerSource
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x14c42b480 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMPlayerSource player getter self=0x14c42b480 value=0x150c03790 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b950 value=0x14c42b480 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15a24b950 value=0x14c42b480 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x1510181e0 delegate=0x0 appState=0x1481309c0
+BMAudioTapFactory init returned self=0x1510181e0 result=0x1510181e0
+BMPlayerSource init entered self=0x1482b5400 config=0x155b94080 containerFactory=0x151ce8800 avFactory=0x150c03da0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15101b2c0 metadataProvider=0x150c03470 audioTapFactory=0x1510181e0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x1482b5400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5400 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource init returned self=0x1482b5400 result=0x1482b5400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x151ccebc0 value=0x1482b5400 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b5400 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x1482b5400 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x151ccebc0 value=0x1482b5400 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b5400 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5400 value=0x150c03840 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x151ccebc0 value=0x1482b5400 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x151ccebc0 value=0x1482b5400 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15161a2c0 delegate=0x0 appState=0x148ca2b00
+BMAudioTapFactory init returned self=0x15161a2c0 result=0x15161a2c0
+BMPlayerSource init entered self=0x1482b5e00 config=0x148ca35c0 containerFactory=0x148ca3880 avFactory=0x15e563080 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15161a360 metadataProvider=0x15e563140 audioTapFactory=0x15161a2c0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x1482b5e00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5e00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5e00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource init returned self=0x1482b5e00 result=0x1482b5e00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x121f47aa0 value=0x1482b5e00 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b5e00 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x1482b5e00 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x121f47aa0 value=0x1482b5e00 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b5e00 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMPlayerSource player getter self=0x1482b5e00 value=0x15e563770 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x121f47aa0 value=0x1482b5e00 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x121f47aa0 value=0x1482b5e00 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+BMAudioTapFactory init called factory=0x14d7129a0 delegate=0x0 appState=0x148ca0940
+BMAudioTapFactory init returned self=0x14d7129a0 result=0x14d7129a0
+BMPlayerSource init entered self=0x1482b4c80 config=0x148ca0e00 containerFactory=0x148ca2ac0 avFactory=0x1513209f0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x14b176640 metadataProvider=0x1513202b0 audioTapFactory=0x14d7129a0 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x1482b4c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b4c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b4c80 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource init returned self=0x1482b4c80 result=0x1482b4c80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab6a70 value=0x1482b4c80 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b4c80 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x1482b4c80 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15fab6a70 value=0x1482b4c80 class=BMPlayerSource
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x1482b4c80 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMPlayerSource player getter self=0x1482b4c80 value=0x151320850 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15fab6a70 value=0x1482b4c80 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab6a70 value=0x1482b4c80 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15e6d5a00 delegate=0x0 appState=0x15087bec0
+BMAudioTapFactory init returned self=0x15e6d5a00 result=0x15e6d5a00
+BMPlayerSource init entered self=0x148b43700 config=0x150878100 containerFactory=0x150879700 avFactory=0x151320e70 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15e6d4280 metadataProvider=0x1513213a0 audioTapFactory=0x15e6d5a00 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x148b43700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148b43700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148b43700 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource init returned self=0x148b43700 result=0x148b43700 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab79c0 value=0x148b43700 class=BMPlayerSource
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x148b43700 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x148b43700 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15fab79c0 value=0x148b43700 class=BMPlayerSource
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x148b43700 value=0x0 class=<nil>
+AUDIO PHASE: track-skip window started (15 seconds)
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMPlayerSource player getter self=0x148b43700 value=0x15e563160 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15fab79c0 value=0x148b43700 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab79c0 value=0x148b43700 class=BMPlayerSource
+BMAudioTapFactory init called factory=0x15a027600 delegate=0x0 appState=0x151ce8800
+BMAudioTapFactory init returned self=0x15a027600 result=0x15a027600
+BMPlayerSource init entered self=0x151335180 config=0x150878040 containerFactory=0x1481309c0 avFactory=0x15e562cd0 kvoFactory=0x121dce1c0 itemObservableFactory=0x121dce5e0 trackSelectorFactory=0x15a024720 metadataProvider=0x15e5618f0 audioTapFactory=0x15a027600 notificationCenter=0x121dce600
+BMPlayerSource player getter self=0x151335180 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151335180 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151335180 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource init returned self=0x151335180 result=0x151335180 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab7e20 value=0x151335180 class=BMPlayerSource
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151335180 value=0x0 class=<nil>
+BMPlayerSource playerItem getter self=0x151335180 item=0x0 class=<nil> status=<not AVPlayerItem>
+BMBetamaxPlayerImpl playerSource getter self=0x15fab7e20 value=0x151335180 class=BMPlayerSource
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource itemContainer getter self=0x151335180 value=0x0 class=<nil>
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMPlayerSource player getter self=0x151335180 value=0x15e560200 class=AVPlayer
+BMBetamaxPlayerImpl playerSource getter self=0x15fab7e20 value=0x151335180 class=BMPlayerSource
+BMBetamaxPlayerImpl playerSource getter self=0x15fab7e20 value=0x151335180 class=BMPlayerSource
+AUDIO PHASE: track-skip window started (15 seconds)
+========== CORE AUDIO SUMMARY ==========
+AudioUnitRender calls total=0 normal=0 trackSkip=0
+AudioOutputUnitStart calls total=8 normal=6 trackSkip=2
+AudioUnitSetProperty calls total=6; property-23 SetRenderCallback calls=1
+Unique AudioUnits NORMAL: 0x14ffdb480, 0x14ffdabc0
+Unique AudioUnits TRACK_SKIP: 0x14ffdabc0
+AVPlayer events=45
+BMAudioTap lifecycle events=0 output callback events=0
+========== END CORE AUDIO SUMMARY ==========
