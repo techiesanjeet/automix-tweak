@@ -302,6 +302,17 @@ static IMP gOrigAVPlayerReplaceItem;
 static IMP gOrigAVPlayerPlay;
 static IMP gOrigAVPlayerPlayImmediately;
 static IMP gOrigAVPlayerSetRate;
+static NSString *AMItemDescription(id item) {
+    if (!item) return @"<nil>";
+    NSString *cls = NSStringFromClass([item class]);
+    if ([item isKindOfClass:AVPlayerItem.class]) {
+        AVPlayerItem *avItem = (AVPlayerItem *)item;
+        return [NSString stringWithFormat:@"%@ status=%ld duration=%.3f",
+            cls, (long)avItem.status, CMTimeGetSeconds(avItem.duration)];
+    }
+    return cls;
+}
+
 static void AMCountAVPlayerEvent(const char *kind, id player, id item) {
     unsigned n=gAVPlayerEvents.fetch_add(1,std::memory_order_relaxed)+1;
     if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%@",kind,n,player,AMItemDescription(item));
