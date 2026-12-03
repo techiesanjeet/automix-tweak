@@ -304,7 +304,7 @@ static IMP gOrigAVPlayerPlayImmediately;
 static IMP gOrigAVPlayerSetRate;
 static void AMCountAVPlayerEvent(const char *kind, id player, id item) {
     unsigned n=gAVPlayerEvents.fetch_add(1,std::memory_order_relaxed)+1;
-    if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%p",kind,n,player,item);
+    if(n<=24) AMLog(@"AVPlayer event=%s count=%u player=%p item=%@",kind,n,player,AMItemDescription(item));
 }
 
 static id AMHookAVPlayerInitWithItem(id self, SEL cmd, id item) {
